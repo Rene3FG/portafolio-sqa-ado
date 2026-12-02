@@ -5,7 +5,17 @@ set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/.." && pwd)"
 BIN="${VENV_BIN:-$ROOT/.venv/bin}"
-cd "$ROOT/sut"
+# Por defecto se analiza la copia BASE del SUT (commit "SUT base", sin los cambios de la auditoría),
+# para que las cifras sean reproducibles. SUT_REF=WORKTREE analiza sut/ tal como está ahora.
+SUT_REF="${SUT_REF:-$(git -C "$ROOT" log --format=%h --grep='^SUT base' -1)}"
+if [ "$SUT_REF" = "WORKTREE" ]; then
+  SRC="$ROOT/sut"
+else
+  SRC="$(mktemp -d)"; trap 'rm -rf "$SRC"' EXIT
+  git -C "$ROOT" archive "$SUT_REF" sut | tar -x -C "$SRC"; SRC="$SRC/sut"
+fi
+echo "Analizando SUT @ $SUT_REF"
+cd "$SRC"
 # Módulos de producción del backend (se excluyen pruebas, scripts y demo)
 MODS="analiticas.py api.py chat.py chat_tools.py checkin.py config.py db_client.py main.py mapping.py routing.py sheets_client.py sync_engine.py sync_once.py tiempo.py"
 
@@ -19,5 +29,5 @@ MODS="analiticas.py api.py chat.py chat_tools.py checkin.py config.py db_client.
 "$BIN/bandit" $MODS -f json -o "$HERE/bandit_report.json" -q 2>/dev/null
 "$BIN/pylint" $MODS --disable=all --enable=duplicate-code --min-similarity-lines=4 \
     > "$HERE/pylint_duplicates.txt"
-"$BIN/python" "$HERE/cbo_lcom.py" "$ROOT/sut" > "$HERE/cbo_lcom_output.txt"
+"$BIN/python" "$HERE/cbo_lcom.py" "$SRC" > "$HERE/cbo_lcom_output.txt"
 echo "Reportes generados en $HERE"
