@@ -4,21 +4,21 @@ SCA ADO Oaxaca — Portafolio SQA (caja negra)
 
 ❏ 0. Disponibilidad
 ↳ GET /health
-  GET http://localhost:8000/health [200 OK, 164B, 23ms]
+  GET http://localhost:8000/health [200 OK, 164B, 21ms]
   ✓  Estado HTTP 200
   ✓  Tiempo de respuesta < 1000 ms
   ✓  Cuerpo cumple el esquema JSON
 
 ❏ 1. Autenticación
 ↳ Login inválido → 401
-  POST http://localhost:8000/login [401 Unauthorized, 195B, 214ms]
+  POST http://localhost:8000/login [401 Unauthorized, 195B, 215ms]
   ✓  Estado HTTP 401
   ✓  Tiempo de respuesta < 1000 ms
   ✓  Cuerpo cumple el esquema JSON
   ✓  No entrega token
 
 ↳ Login válido → 200 (guarda token)
-  POST http://localhost:8000/login [200 OK, 415B, 213ms]
+  POST http://localhost:8000/login [200 OK, 416B, 215ms]
   ✓  Estado HTTP 200
   ✓  Tiempo de respuesta < 1000 ms
   ✓  Cuerpo cumple el esquema JSON
@@ -38,53 +38,53 @@ SCA ADO Oaxaca — Portafolio SQA (caja negra)
   ✓  Mensaje Token inválido
 
 ↳ Ruta protegida con token válido → 200
-  GET http://localhost:8000/camiones [200 OK, 580B, 7ms]
+  GET http://localhost:8000/camiones [200 OK, 105.36kB, 60ms]
   ✓  Estado HTTP 200
   ✓  Tiempo de respuesta < 1000 ms
   ✓  Cuerpo cumple el esquema JSON
 
 ↳ GET /me
-  GET http://localhost:8000/me [200 OK, 208B, 2ms]
+  GET http://localhost:8000/me [200 OK, 208B, 3ms]
   ✓  Estado HTTP 200
   ✓  Tiempo de respuesta < 1000 ms
   ✓  Cuerpo cumple el esquema JSON
   ✓  Es el usuario del login
 
 ↳ Seguridad: GET /usuarios sin token debería ser 401
-  GET http://localhost:8000/usuarios [200 OK, 1.12kB, 5ms]
+  GET http://localhost:8000/usuarios [200 OK, 551B, 4ms]
   1. Estado HTTP 401
   ✓  Tiempo de respuesta < 1000 ms
   2. Cuerpo cumple el esquema JSON
 
 ❏ 2. Corridas
 ↳ POST /corridas válido → 201 (guarda serie)
-  POST http://localhost:8000/corridas [201 Created, 623B, 12ms]
+  POST http://localhost:8000/corridas [201 Created, 625B, 13ms]
   ✓  Estado HTTP 201
   ✓  Tiempo de respuesta < 1000 ms
   ✓  Cuerpo cumple el esquema JSON
   ✓  Serie y necesidades guardadas
 
 ↳ POST /corridas inválido (serie no numérica) → 422
-  POST http://localhost:8000/corridas [422 Unprocessable Entity, 308B, 3ms]
+  POST http://localhost:8000/corridas [422 Unprocessable Entity, 308B, 2ms]
   ✓  Estado HTTP 422
   ✓  Tiempo de respuesta < 1000 ms
   ✓  Cuerpo cumple el esquema JSON
 
 ↳ POST /corridas inválido (tipo inexistente) → 400
-  POST http://localhost:8000/corridas [400 Bad Request, 183B, 4ms]
+  POST http://localhost:8000/corridas [400 Bad Request, 183B, 5ms]
   ✓  Estado HTTP 400
   ✓  Tiempo de respuesta < 1000 ms
   ✓  Cuerpo cumple el esquema JSON
 
 ↳ POST /corridas duplicado → 409
-  POST http://localhost:8000/corridas [409 Conflict, 207B, 3ms]
+  POST http://localhost:8000/corridas [409 Conflict, 207B, 4ms]
   ✓  Estado HTTP 409
   ✓  Tiempo de respuesta < 1000 ms
   ✓  Cuerpo cumple el esquema JSON
   ✓  Mensaje de duplicado
 
 ↳ GET /corridas/{serie}
-  GET http://localhost:8000/corridas/91455 [200 OK, 618B, 4ms]
+  GET http://localhost:8000/corridas/91448 [200 OK, 620B, 4ms]
   ✓  Estado HTTP 200
   ✓  Tiempo de respuesta < 1000 ms
   ✓  Cuerpo cumple el esquema JSON
@@ -92,34 +92,34 @@ SCA ADO Oaxaca — Portafolio SQA (caja negra)
 
 ❏ 3. Flujo del patio
 ↳ POST /movimientos (entrada a Diesel, guarda mov_id)
-  POST http://localhost:8000/movimientos [201 Created, 194B, 14ms]
+  POST http://localhost:8000/movimientos [201 Created, 196B, 6ms]
   ✓  Estado HTTP 201
   ✓  Tiempo de respuesta < 1000 ms
   ✓  Cuerpo cumple el esquema JSON
 
 ↳ GET /camiones (camión en Diesel, guarda camion_id)
-  GET http://localhost:8000/camiones [200 OK, 762B, 4ms]
+  GET http://localhost:8000/camiones [200 OK, 105.54kB, 31ms]
   ✓  Estado HTTP 200
   ✓  Tiempo de respuesta < 1000 ms
   ✓  Cuerpo cumple el esquema JSON
   ✓  El camión aparece en Diesel con su ruta
 
 ↳ POST /camiones/{serie}/avanzar → Ad-Blue
-  POST http://localhost:8000/camiones/91455/avanzar [200 OK, 212B, 9ms]
+  POST http://localhost:8000/camiones/91448/avanzar [200 OK, 212B, 6ms]
   ✓  Estado HTTP 200
   ✓  Tiempo de respuesta < 1000 ms
   ✓  Cuerpo cumple el esquema JSON
   ✓  Diesel → Ad-Blue
 
 ↳ POST /camiones/{serie}/avanzar → Salida
-  POST http://localhost:8000/camiones/91455/avanzar [200 OK, 212B, 6ms]
+  POST http://localhost:8000/camiones/91448/avanzar [200 OK, 212B, 6ms]
   ✓  Estado HTTP 200
   ✓  Tiempo de respuesta < 1000 ms
   ✓  Cuerpo cumple el esquema JSON
   ✓  Ad-Blue → Salida
 
 ↳ GET /camiones (el camión ya salió del patio)
-  GET http://localhost:8000/camiones [200 OK, 580B, 5ms]
+  GET http://localhost:8000/camiones [200 OK, 105.36kB, 29ms]
   ✓  Estado HTTP 200
   ✓  Tiempo de respuesta < 1000 ms
   ✓  Cuerpo cumple el esquema JSON
@@ -138,11 +138,11 @@ SCA ADO Oaxaca — Portafolio SQA (caja negra)
 ├─────────────────────────┼───────────────────┼──────────────────┤
 │              assertions │                65 │                2 │
 ├─────────────────────────┴───────────────────┴──────────────────┤
-│ total run duration: 943ms                                      │
+│ total run duration: 1102ms                                     │
 ├────────────────────────────────────────────────────────────────┤
-│ total data received: 4.36kB (approx)                           │
+│ total data received: 318.12kB (approx)                         │
 ├────────────────────────────────────────────────────────────────┤
-│ average response time: 29ms [min: 2ms, max: 214ms, s.d.: 65ms] │
+│ average response time: 34ms [min: 2ms, max: 215ms, s.d.: 65ms] │
 └────────────────────────────────────────────────────────────────┘
 
 [31m  # [39m[31m failure        [39m[31m detail                                                                         [39m

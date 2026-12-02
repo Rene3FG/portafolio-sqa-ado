@@ -29,5 +29,6 @@ fi
 estado=${PIPESTATUS[0]}
 "$PY" -m coverage report --rcfile=.coveragerc > "$OUT/coverage.txt"
 rm -f "$OUT/htmlcov/.gitignore"   # coverage.py lo crea con "*"; el reporte HTML sí se versiona
+sed -i "s#<source>[^<]*/sut</source>#<source>sut</source>#" "$OUT/coverage.xml"   # ruta relativa (SonarCloud)
 echo "pytest terminó con código $estado (≠0 si hay pruebas fallidas: ver resultados.md)"
 exit "$estado"

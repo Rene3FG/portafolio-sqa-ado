@@ -24,8 +24,8 @@
 | Postman/newman: aserciones (estado + tiempo + esquema + negocio) | Caja negra | 65 | 63 | 2 | 96.92 % |
 | Smoke test (`smoke_test.sh`) | Humo | 4 verificaciones | 4 | 0 | 100 % |
 
-Tiempo total de la suite PyTest: 37.3 s (la mayor parte en `test_checkin.py`, que reinicia la demo antes de
-cada caso). Tiempo de respuesta en newman: promedio 29 ms, mínimo 2 ms, máximo 214 ms (el login, por bcrypt).
+Tiempo total de la suite PyTest: 38.3 s (la mayor parte en `test_checkin.py`, que reinicia la demo antes de
+cada caso). Tiempo de respuesta en newman: promedio 34 ms, mínimo 2 ms, máximo 215 ms (el login, por bcrypt).
 
 ## 2. Cobertura (coverage.py, `--cov-branch`)
 

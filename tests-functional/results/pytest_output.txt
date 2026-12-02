@@ -15,130 +15,63 @@ sut/tests/test_checkin.py ........................                       [100%]
 
 =================================== FAILURES ===================================
 __________ test_UT_06_existente_con_entrada_y_salida_nueva_del_cuerpo __________
-
-client = <starlette.testclient.TestClient object at 0x7983bc0d8d00>
-bd = <function db at 0x7983bc2dd7e0>
-
-    def test_UT_06_existente_con_entrada_y_salida_nueva_del_cuerpo(client, bd):
-        """Caso de uso normal: la entrada se registró antes (BD, numeric → Decimal) y ahora llega la
-        salida desde la UI (JSON → float). Esperado: 200 y duración = salida − entrada."""
-        insertar_times(bd, 90006, entrada=0.5)
-        r = client.put("/tiempos/90006", json={"hora_salida_num": 0.75})
->       assert r.status_code == 200, f"HTTP {r.status_code}: {r.text}"
-E       AssertionError: HTTP 500: Internal Server Error
-E       assert 500 == 200
-E        +  where 500 = <Response [500 Internal Server Error]>.status_code
-
-tests-functional/test_caminos_api.py:72: AssertionError
+tests-functional/test_caminos_api.py:72: in test_UT_06_existente_con_entrada_y_salida_nueva_del_cuerpo
+    assert r.status_code == 200, f"HTTP {r.status_code}: {r.text}"
+E   AssertionError: HTTP 500: Internal Server Error
+E   assert 500 == 200
+E    +  where 500 = <Response [500 Internal Server Error]>.status_code
 ___________________ test_UT_07_frontera_entrada_a_medianoche ___________________
-
-client = <starlette.testclient.TestClient object at 0x7983bc0d8d00>
-bd = <function db at 0x7983bc2dd7e0>
-
-    def test_UT_07_frontera_entrada_a_medianoche(client, bd):
-        """Valor frontera: 0.0 = 00:00 es una hora válida (fracción de día de Excel).
-        Esperado: duración 0.25 (de 00:00 a 06:00)."""
-        r = client.put("/tiempos/90007", json={"hora_entrada_num": 0.0, "hora_salida_num": 0.25})
-        assert r.status_code == 200, r.text
->       assert times_row(bd, 90007).duration_days == Decimal("0.2500")
-E       AssertionError: assert None == Decimal('0.2500')
-E        +  where None = (15, 90007, None, False, Decimal('0.250000'), Decimal('0.000000'), None, True, 'app', datetime.datetime(2026, 12, 2, 14, 57, 31, 436105, tzinfo=datetime.timezone.utc), None, None).duration_days
-E        +    where (15, 90007, None, False, Decimal('0.250000'), Decimal('0.000000'), None, True, 'app', datetime.datetime(2026, 12, 2, 14, 57, 31, 436105, tzinfo=datetime.timezone.utc), None, None) = times_row(<function db at 0x7983bc2dd7e0>, 90007)
-E        +  and   Decimal('0.2500') = Decimal('0.2500')
-
-tests-functional/test_caminos_api.py:81: AssertionError
+tests-functional/test_caminos_api.py:81: in test_UT_07_frontera_entrada_a_medianoche
+    assert times_row(bd, 90007).duration_days == Decimal("0.2500")
+E   AssertionError: assert None == Decimal('0.2500')
+E    +  where None = (6, 90007, None, False, Decimal('0.250000'), Decimal('0.000000'), None, True, 'app', datetime.datetime(2026, 12, 2, 15, 32, 34, 806096, tzinfo=datetime.timezone.utc), None, None).duration_days
+E    +    where (6, 90007, None, False, Decimal('0.250000'), Decimal('0.000000'), None, True, 'app', datetime.datetime(2026, 12, 2, 15, 32, 34, 806096, tzinfo=datetime.timezone.utc), None, None) = times_row(<function db at 0x7287eebe1ab0>, 90007)
+E    +  and   Decimal('0.2500') = Decimal('0.2500')
 _________________ test_SEC_01_cambiar_password_ajena_sin_token _________________
-
-client = <starlette.testclient.TestClient object at 0x7983bc0d8d00>
-bd = <function db at 0x7983bc2dd7e0>, restaurar_usuarios = None
-
-    def test_SEC_01_cambiar_password_ajena_sin_token(client, bd, restaurar_usuarios):
-        uid = id_usuario(bd, "op_lav_ext")
-        r = client.put(f"/usuarios/{uid}", json={"password": "tomada-por-atacante"})
-        toma = client.post("/login", json={"username": "op_lav_ext", "password": "tomada-por-atacante"})
->       assert r.status_code == 401, (
-            f"PUT /usuarios/{uid} sin token respondió {r.status_code}; login con la contraseña nueva: "
-            f"{toma.status_code} → toma de cuenta posible")
-E       AssertionError: PUT /usuarios/7 sin token respondió 200; login con la contraseña nueva: 200 → toma de cuenta posible
-E       assert 200 == 401
-E        +  where 200 = <Response [200 OK]>.status_code
-
-tests-functional/test_seguridad.py:35: AssertionError
+tests-functional/test_seguridad.py:36: in test_SEC_01_cambiar_password_ajena_sin_token
+    assert r.status_code == 401, (
+E   AssertionError: PUT /usuarios/7 sin token respondió 200; login con la contraseña nueva: 200 → toma de cuenta posible
+E   assert 200 == 401
+E    +  where 200 = <Response [200 OK]>.status_code
 --------------------------- Captured stdout teardown ---------------------------
 Demo lista (2026-12-02, base 127.0.0.1): ADO-101 y ADO-102 en Desfogue.
   ADO-101: Desfogue → Diesel → Ad-Blue → Taller → Lavado Interior → Lavado Exterior → Salida
   ADO-102: Desfogue → Diesel → Ad-Blue → Salida
 Usuarios admin, op_desfogue, op_diesel, op_adblue, op_taller, op_lav_int, op_lav_ext / contraseña demo2026
 ___________________ test_SEC_02_desactivar_usuario_sin_token ___________________
-
-client = <starlette.testclient.TestClient object at 0x7983bc0d8d00>
-bd = <function db at 0x7983bc2dd7e0>
-token_admin = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJhZG1pbiIsInJvbCI6IkFkbWluaXN0cmFkb3IiLCJleHAiOjE3OTYyODgyNTF9.5nVDQLiPiEVwngx0dQ5lt5-yhWyY3JdMwmFnrcd50Oc'
-restaurar_usuarios = None
-
-    def test_SEC_02_desactivar_usuario_sin_token(client, bd, token_admin, restaurar_usuarios):
-        r = client.post("/usuarios", headers=auth(token_admin), json={
-            "username": "sqa_tmp_1", "password": "x12345678", "first_name": "Tmp", "last_name": "SQA",
-            "rol": "Operator"})
-        assert r.status_code == 201, r.text
-        r = client.delete(f"/usuarios/{r.json()['id']}")
->       assert r.status_code == 401, f"DELETE /usuarios sin token respondió {r.status_code}"
-E       AssertionError: DELETE /usuarios sin token respondió 200
-E       assert 200 == 401
-E        +  where 200 = <Response [200 OK]>.status_code
-
-tests-functional/test_seguridad.py:46: AssertionError
+tests-functional/test_seguridad.py:47: in test_SEC_02_desactivar_usuario_sin_token
+    assert r.status_code == 401, f"DELETE /usuarios sin token respondió {r.status_code}"
+E   AssertionError: DELETE /usuarios sin token respondió 200
+E   assert 200 == 401
+E    +  where 200 = <Response [200 OK]>.status_code
 --------------------------- Captured stdout teardown ---------------------------
 Demo lista (2026-12-02, base 127.0.0.1): ADO-101 y ADO-102 en Desfogue.
   ADO-101: Desfogue → Diesel → Ad-Blue → Taller → Lavado Interior → Lavado Exterior → Salida
   ADO-102: Desfogue → Diesel → Ad-Blue → Salida
 Usuarios admin, op_desfogue, op_diesel, op_adblue, op_taller, op_lav_int, op_lav_ext / contraseña demo2026
 ____________________ test_SEC_03_listar_usuarios_sin_token _____________________
-
-client = <starlette.testclient.TestClient object at 0x7983bc0d8d00>
-
-    def test_SEC_03_listar_usuarios_sin_token(client):
-        r = client.get("/usuarios")
->       assert r.status_code == 401, f"GET /usuarios sin token respondió {r.status_code} con {len(r.json())} usuarios"
-E       AssertionError: GET /usuarios sin token respondió 200 con 7 usuarios
-E       assert 200 == 401
-E        +  where 200 = <Response [200 OK]>.status_code
-
-tests-functional/test_seguridad.py:51: AssertionError
+tests-functional/test_seguridad.py:52: in test_SEC_03_listar_usuarios_sin_token
+    assert r.status_code == 401, f"GET /usuarios sin token respondió {r.status_code} con {len(r.json())} usuarios"
+E   AssertionError: GET /usuarios sin token respondió 200 con 7 usuarios
+E   assert 200 == 401
+E    +  where 200 = <Response [200 OK]>.status_code
 _____________________ test_SEC_04_archivar_turno_sin_token _____________________
-
-client = <starlette.testclient.TestClient object at 0x7983bc0d8d00>
-restaurar_usuarios = None
-
-    def test_SEC_04_archivar_turno_sin_token(client, restaurar_usuarios):
-        r = client.post("/turno/archivar", json={"turno": 9, "usuario_id": 1})
->       assert r.status_code == 401, f"POST /turno/archivar sin token respondió {r.status_code}"
-E       AssertionError: POST /turno/archivar sin token respondió 200
-E       assert 200 == 401
-E        +  where 200 = <Response [200 OK]>.status_code
-
-tests-functional/test_seguridad.py:56: AssertionError
+tests-functional/test_seguridad.py:57: in test_SEC_04_archivar_turno_sin_token
+    assert r.status_code == 401, f"POST /turno/archivar sin token respondió {r.status_code}"
+E   AssertionError: POST /turno/archivar sin token respondió 200
+E   assert 200 == 401
+E    +  where 200 = <Response [200 OK]>.status_code
 --------------------------- Captured stdout teardown ---------------------------
 Demo lista (2026-12-02, base 127.0.0.1): ADO-101 y ADO-102 en Desfogue.
   ADO-101: Desfogue → Diesel → Ad-Blue → Taller → Lavado Interior → Lavado Exterior → Salida
   ADO-102: Desfogue → Diesel → Ad-Blue → Salida
 Usuarios admin, op_desfogue, op_diesel, op_adblue, op_taller, op_lav_int, op_lav_ext / contraseña demo2026
 ______________________ test_SEC_05_mover_camion_sin_token ______________________
-
-client = <starlette.testclient.TestClient object at 0x7983bc0d8d00>
-bd = <function db at 0x7983bc2dd7e0>
-
-    def test_SEC_05_mover_camion_sin_token(client, bd):
-        with bd() as c:
-            rid = c.execute(text("INSERT INTO records (date, serial_number, is_active) VALUES (CURRENT_DATE, 90050, true)"
-                                 " RETURNING id")).scalar()
-        r = client.put(f"/camiones/{rid}", json={"area": "Diesel"})
->       assert r.status_code == 401, f"PUT /camiones/{rid} sin token respondió {r.status_code}"
-E       AssertionError: PUT /camiones/144 sin token respondió 200
-E       assert 200 == 401
-E        +  where 200 = <Response [200 OK]>.status_code
-
-tests-functional/test_seguridad.py:64: AssertionError
+tests-functional/test_seguridad.py:65: in test_SEC_05_mover_camion_sin_token
+    assert r.status_code == 401, f"PUT /camiones/{rid} sin token respondió {r.status_code}"
+E   AssertionError: PUT /camiones/19 sin token respondió 200
+E   assert 200 == 401
+E    +  where 200 = <Response [200 OK]>.status_code
 =============================== warnings summary ===============================
 .venv/lib/python3.10/site-packages/fastapi/testclient.py:1
   /home/bebecho/portafolio-sqa-ado/.venv/lib/python3.10/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
@@ -177,4 +110,4 @@ FAILED tests-functional/test_seguridad.py::test_SEC_02_desactivar_usuario_sin_to
 FAILED tests-functional/test_seguridad.py::test_SEC_03_listar_usuarios_sin_token
 FAILED tests-functional/test_seguridad.py::test_SEC_04_archivar_turno_sin_token
 FAILED tests-functional/test_seguridad.py::test_SEC_05_mover_camion_sin_token
-=================== 7 failed, 98 passed, 1 warning in 37.25s ===================
+=================== 7 failed, 98 passed, 1 warning in 38.33s ===================
