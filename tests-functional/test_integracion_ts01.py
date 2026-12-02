@@ -12,6 +12,7 @@ import pytest
 from sqlalchemy import text
 
 from conftest import auth
+from tiempo import hoy
 
 pytestmark = pytest.mark.requiere_bd
 SERIE = 90100
@@ -53,8 +54,8 @@ def test_TC_03_entrada_a_diesel(client, api_mod, ts01):
     assert r.status_code == 201, r.text
     with api_mod.db() as c:
         n = c.execute(text("SELECT count(*) FROM movements WHERE serial_number=:s"), {"s": SERIE}).scalar()
-        activo = c.execute(text("SELECT is_active FROM records WHERE serial_number=:s AND date=CURRENT_DATE"),
-                           {"s": SERIE}).scalar()
+        activo = c.execute(text("SELECT is_active FROM records WHERE serial_number=:s AND date=:f"),
+                           {"s": SERIE, "f": hoy()}).scalar()
     assert n == 1 and activo is True
 
 

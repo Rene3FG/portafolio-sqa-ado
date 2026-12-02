@@ -9,6 +9,7 @@ import pytest
 from sqlalchemy import text
 
 from conftest import auth
+from tiempo import hoy
 
 pytestmark = pytest.mark.requiere_bd
 
@@ -58,8 +59,8 @@ def test_SEC_04_archivar_turno_sin_token(client, restaurar_usuarios):
 
 def test_SEC_05_mover_camion_sin_token(client, bd):
     with bd() as c:
-        rid = c.execute(text("INSERT INTO records (date, serial_number, is_active) VALUES (CURRENT_DATE, 90050, true)"
-                             " RETURNING id")).scalar()
+        rid = c.execute(text("INSERT INTO records (date, serial_number, is_active) VALUES (:f, 90050, true)"
+                             " RETURNING id"), {"f": hoy()}).scalar()
     r = client.put(f"/camiones/{rid}", json={"area": "Diesel"})
     assert r.status_code == 401, f"PUT /camiones/{rid} sin token respondió {r.status_code}"
 
@@ -71,11 +72,11 @@ def test_SEC_06_token_invalido_401(client):
 
 def test_SEC_07_operador_no_avanza_camion_de_otra_area(client, bd, token_diesel):
     with bd() as c:
-        rid = c.execute(text("INSERT INTO records (date, serial_number, is_active) VALUES (CURRENT_DATE, 90051, true)"
-                             " RETURNING id")).scalar()
+        rid = c.execute(text("INSERT INTO records (date, serial_number, is_active) VALUES (:f, 90051, true)"
+                             " RETURNING id"), {"f": hoy()}).scalar()
         c.execute(text("INSERT INTO movements (record_id, area_id, serial_number, date, entry_time)"
-                       " VALUES (:r, (SELECT id FROM area WHERE name='DRAINAGE'), 90051, CURRENT_DATE, '08:00')"),
-                  {"r": rid})
+                       " VALUES (:r, (SELECT id FROM area WHERE name='DRAINAGE'), 90051, :f, '08:00')"),
+                  {"r": rid, "f": hoy()})
     r = client.post("/camiones/90051/avanzar", headers=auth(token_diesel))
     assert r.status_code == 403
 
