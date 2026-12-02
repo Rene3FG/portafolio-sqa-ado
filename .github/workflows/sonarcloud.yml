@@ -7,11 +7,16 @@ on:
 jobs:
   sonar:
     runs-on: ubuntu-latest
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Aviso si falta el secreto
+        if: env.SONAR_TOKEN == ''
+        run: echo "::notice::Falta el secreto SONAR_TOKEN (ver metrics-static/sonarcloud.md); se omite el análisis."
       - uses: SonarSource/sonarqube-scan-action@v5
+        if: env.SONAR_TOKEN != ''
         env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: https://sonarcloud.io
