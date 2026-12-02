@@ -1,0 +1,180 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/bebecho/portafolio-sqa-ado
+configfile: pytest.ini
+plugins: platformdirs-4.12.4, cov-7.1.0, anyio-4.16.0
+collected 105 items
+
+tests-functional/test_caminos_api.py .....FF..........                   [ 16%]
+tests-functional/test_health.py ...                                      [ 19%]
+tests-functional/test_integracion_ts01.py .....                          [ 23%]
+tests-functional/test_routing.py .....................................   [ 59%]
+tests-functional/test_seguridad.py FFFFF...                              [ 66%]
+sut/tests/test_chat.py ...........                                       [ 77%]
+sut/tests/test_checkin.py ........................                       [100%]
+
+=================================== FAILURES ===================================
+__________ test_UT_06_existente_con_entrada_y_salida_nueva_del_cuerpo __________
+
+client = <starlette.testclient.TestClient object at 0x7983bc0d8d00>
+bd = <function db at 0x7983bc2dd7e0>
+
+    def test_UT_06_existente_con_entrada_y_salida_nueva_del_cuerpo(client, bd):
+        """Caso de uso normal: la entrada se registró antes (BD, numeric → Decimal) y ahora llega la
+        salida desde la UI (JSON → float). Esperado: 200 y duración = salida − entrada."""
+        insertar_times(bd, 90006, entrada=0.5)
+        r = client.put("/tiempos/90006", json={"hora_salida_num": 0.75})
+>       assert r.status_code == 200, f"HTTP {r.status_code}: {r.text}"
+E       AssertionError: HTTP 500: Internal Server Error
+E       assert 500 == 200
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests-functional/test_caminos_api.py:72: AssertionError
+___________________ test_UT_07_frontera_entrada_a_medianoche ___________________
+
+client = <starlette.testclient.TestClient object at 0x7983bc0d8d00>
+bd = <function db at 0x7983bc2dd7e0>
+
+    def test_UT_07_frontera_entrada_a_medianoche(client, bd):
+        """Valor frontera: 0.0 = 00:00 es una hora válida (fracción de día de Excel).
+        Esperado: duración 0.25 (de 00:00 a 06:00)."""
+        r = client.put("/tiempos/90007", json={"hora_entrada_num": 0.0, "hora_salida_num": 0.25})
+        assert r.status_code == 200, r.text
+>       assert times_row(bd, 90007).duration_days == Decimal("0.2500")
+E       AssertionError: assert None == Decimal('0.2500')
+E        +  where None = (15, 90007, None, False, Decimal('0.250000'), Decimal('0.000000'), None, True, 'app', datetime.datetime(2026, 12, 2, 14, 57, 31, 436105, tzinfo=datetime.timezone.utc), None, None).duration_days
+E        +    where (15, 90007, None, False, Decimal('0.250000'), Decimal('0.000000'), None, True, 'app', datetime.datetime(2026, 12, 2, 14, 57, 31, 436105, tzinfo=datetime.timezone.utc), None, None) = times_row(<function db at 0x7983bc2dd7e0>, 90007)
+E        +  and   Decimal('0.2500') = Decimal('0.2500')
+
+tests-functional/test_caminos_api.py:81: AssertionError
+_________________ test_SEC_01_cambiar_password_ajena_sin_token _________________
+
+client = <starlette.testclient.TestClient object at 0x7983bc0d8d00>
+bd = <function db at 0x7983bc2dd7e0>, restaurar_usuarios = None
+
+    def test_SEC_01_cambiar_password_ajena_sin_token(client, bd, restaurar_usuarios):
+        uid = id_usuario(bd, "op_lav_ext")
+        r = client.put(f"/usuarios/{uid}", json={"password": "tomada-por-atacante"})
+        toma = client.post("/login", json={"username": "op_lav_ext", "password": "tomada-por-atacante"})
+>       assert r.status_code == 401, (
+            f"PUT /usuarios/{uid} sin token respondió {r.status_code}; login con la contraseña nueva: "
+            f"{toma.status_code} → toma de cuenta posible")
+E       AssertionError: PUT /usuarios/7 sin token respondió 200; login con la contraseña nueva: 200 → toma de cuenta posible
+E       assert 200 == 401
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests-functional/test_seguridad.py:35: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+Demo lista (2026-12-02, base 127.0.0.1): ADO-101 y ADO-102 en Desfogue.
+  ADO-101: Desfogue → Diesel → Ad-Blue → Taller → Lavado Interior → Lavado Exterior → Salida
+  ADO-102: Desfogue → Diesel → Ad-Blue → Salida
+Usuarios admin, op_desfogue, op_diesel, op_adblue, op_taller, op_lav_int, op_lav_ext / contraseña demo2026
+___________________ test_SEC_02_desactivar_usuario_sin_token ___________________
+
+client = <starlette.testclient.TestClient object at 0x7983bc0d8d00>
+bd = <function db at 0x7983bc2dd7e0>
+token_admin = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJhZG1pbiIsInJvbCI6IkFkbWluaXN0cmFkb3IiLCJleHAiOjE3OTYyODgyNTF9.5nVDQLiPiEVwngx0dQ5lt5-yhWyY3JdMwmFnrcd50Oc'
+restaurar_usuarios = None
+
+    def test_SEC_02_desactivar_usuario_sin_token(client, bd, token_admin, restaurar_usuarios):
+        r = client.post("/usuarios", headers=auth(token_admin), json={
+            "username": "sqa_tmp_1", "password": "x12345678", "first_name": "Tmp", "last_name": "SQA",
+            "rol": "Operator"})
+        assert r.status_code == 201, r.text
+        r = client.delete(f"/usuarios/{r.json()['id']}")
+>       assert r.status_code == 401, f"DELETE /usuarios sin token respondió {r.status_code}"
+E       AssertionError: DELETE /usuarios sin token respondió 200
+E       assert 200 == 401
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests-functional/test_seguridad.py:46: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+Demo lista (2026-12-02, base 127.0.0.1): ADO-101 y ADO-102 en Desfogue.
+  ADO-101: Desfogue → Diesel → Ad-Blue → Taller → Lavado Interior → Lavado Exterior → Salida
+  ADO-102: Desfogue → Diesel → Ad-Blue → Salida
+Usuarios admin, op_desfogue, op_diesel, op_adblue, op_taller, op_lav_int, op_lav_ext / contraseña demo2026
+____________________ test_SEC_03_listar_usuarios_sin_token _____________________
+
+client = <starlette.testclient.TestClient object at 0x7983bc0d8d00>
+
+    def test_SEC_03_listar_usuarios_sin_token(client):
+        r = client.get("/usuarios")
+>       assert r.status_code == 401, f"GET /usuarios sin token respondió {r.status_code} con {len(r.json())} usuarios"
+E       AssertionError: GET /usuarios sin token respondió 200 con 7 usuarios
+E       assert 200 == 401
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests-functional/test_seguridad.py:51: AssertionError
+_____________________ test_SEC_04_archivar_turno_sin_token _____________________
+
+client = <starlette.testclient.TestClient object at 0x7983bc0d8d00>
+restaurar_usuarios = None
+
+    def test_SEC_04_archivar_turno_sin_token(client, restaurar_usuarios):
+        r = client.post("/turno/archivar", json={"turno": 9, "usuario_id": 1})
+>       assert r.status_code == 401, f"POST /turno/archivar sin token respondió {r.status_code}"
+E       AssertionError: POST /turno/archivar sin token respondió 200
+E       assert 200 == 401
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests-functional/test_seguridad.py:56: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+Demo lista (2026-12-02, base 127.0.0.1): ADO-101 y ADO-102 en Desfogue.
+  ADO-101: Desfogue → Diesel → Ad-Blue → Taller → Lavado Interior → Lavado Exterior → Salida
+  ADO-102: Desfogue → Diesel → Ad-Blue → Salida
+Usuarios admin, op_desfogue, op_diesel, op_adblue, op_taller, op_lav_int, op_lav_ext / contraseña demo2026
+______________________ test_SEC_05_mover_camion_sin_token ______________________
+
+client = <starlette.testclient.TestClient object at 0x7983bc0d8d00>
+bd = <function db at 0x7983bc2dd7e0>
+
+    def test_SEC_05_mover_camion_sin_token(client, bd):
+        with bd() as c:
+            rid = c.execute(text("INSERT INTO records (date, serial_number, is_active) VALUES (CURRENT_DATE, 90050, true)"
+                                 " RETURNING id")).scalar()
+        r = client.put(f"/camiones/{rid}", json={"area": "Diesel"})
+>       assert r.status_code == 401, f"PUT /camiones/{rid} sin token respondió {r.status_code}"
+E       AssertionError: PUT /camiones/144 sin token respondió 200
+E       assert 200 == 401
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests-functional/test_seguridad.py:64: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.10/site-packages/fastapi/testclient.py:1
+  /home/bebecho/portafolio-sqa-ado/.venv/lib/python3.10/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/bebecho/portafolio-sqa-ado/tests-functional/results/junit.xml -
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.10.12-final-0 _______________
+
+Name                   Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------
+sut/analiticas.py         81     63      6      0    21%   42, 48, 54-79, 83-107, 111-123, 128-159, 166-173
+sut/api.py               610    182    140     29    65%   50, 74, 209-218, 222-233, 300-307, 319, 324-354, 426-443, 448-452, 456-480, 517-519, 521-522, 543, 549, 566, 584-587, 591-609, 613-627, 634-637, 644-651, 655-661, 665-680, 737, 740, 745->771, 748, 751, 756, 775, 779-792, 834->841, 852, 878-885, 889-895, 924->927, 951, 956-958, 962-969, 1016-1033, 1084-1086, 1118, 1121-1124, 1127, 1129, 1130->1133, 1134-1136, 1138->1140, 1149, 1159, 1165, 1200, 1202, 1230-1235, 1239-1240
+sut/chat.py              130     47     34      3    59%   50, 58-71, 75-107, 117-123, 148, 164, 173
+sut/chat_tools.py        132     77     44      7    38%   70->73, 75, 79, 85-88, 92-98, 102, 106-108, 112-138, 153, 157-170, 181-203, 215-223, 250-251
+sut/checkin.py           113      8     26      2    93%   93, 158, 165, 246-250
+sut/config.py              8      0      0      0   100%
+sut/db_client.py          72     53     18      0    21%   39-42, 52-55, 63-100, 124-183, 203-204, 218, 229-259, 269-280, 291
+sut/main.py               15     15      2      0     0%   1-23
+sut/mapping.py            61     61     12      0     0%   1-282
+sut/routing.py            15      0      4      0   100%
+sut/sheets_client.py      47     47      2      0     0%   1-94
+sut/sync_engine.py       247    247     88      0     0%   1-544
+sut/sync_once.py           3      3      2      0     0%   1-4
+sut/tiempo.py              7      0      0      0   100%
+------------------------------------------------------------------
+TOTAL                   1541    803    378     41    44%
+Coverage HTML written to dir /home/bebecho/portafolio-sqa-ado/tests-functional/results/htmlcov
+Coverage XML written to file /home/bebecho/portafolio-sqa-ado/tests-functional/results/coverage.xml
+=========================== short test summary info ============================
+FAILED tests-functional/test_caminos_api.py::test_UT_06_existente_con_entrada_y_salida_nueva_del_cuerpo
+FAILED tests-functional/test_caminos_api.py::test_UT_07_frontera_entrada_a_medianoche
+FAILED tests-functional/test_seguridad.py::test_SEC_01_cambiar_password_ajena_sin_token
+FAILED tests-functional/test_seguridad.py::test_SEC_02_desactivar_usuario_sin_token
+FAILED tests-functional/test_seguridad.py::test_SEC_03_listar_usuarios_sin_token
+FAILED tests-functional/test_seguridad.py::test_SEC_04_archivar_turno_sin_token
+FAILED tests-functional/test_seguridad.py::test_SEC_05_mover_camion_sin_token
+=================== 7 failed, 98 passed, 1 warning in 37.25s ===================

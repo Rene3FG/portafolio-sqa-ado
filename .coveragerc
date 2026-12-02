@@ -1,0 +1,12 @@
+[run]
+branch = True
+source = sut
+omit =
+    sut/tests/*
+    sut/scripts/*
+    sut/demo/*
+    sut/patches/*
+
+[report]
+show_missing = True
+skip_empty = True

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="SCA ADO Oaxaca — Portafolio SQA (caja negra)" tests="18" time="0.533">
+  <testsuite name="0. Disponibilidad / GET /health" id="7e704f11-faec-4e33-b66b-38b0584aa489" timestamp="2026-12-02T20:59:42.497Z" tests="3" failures="0" errors="0" time="0.023">
+    <testcase name="Estado HTTP 200" time="0.023" classname="0DisponibilidadGetHealth"/>
+    <testcase name="Tiempo de respuesta &lt; 1000 ms" time="0.023" classname="0DisponibilidadGetHealth"/>
+    <testcase name="Cuerpo cumple el esquema JSON" time="0.023" classname="0DisponibilidadGetHealth"/>
+  </testsuite>
+  <testsuite name="1. Autenticación / Login inválido → 401" id="5b82a78d-91e6-4ab9-aa4e-866a8a45ed9e" timestamp="2026-12-02T20:59:42.497Z" tests="4" failures="0" errors="0" time="0.214">
+    <testcase name="Estado HTTP 401" time="0.214" classname="1AutenticacionLoginInvalido401"/>
+    <testcase name="Tiempo de respuesta &lt; 1000 ms" time="0.214" classname="1AutenticacionLoginInvalido401"/>
+    <testcase name="Cuerpo cumple el esquema JSON" time="0.214" classname="1AutenticacionLoginInvalido401"/>
+    <testcase name="No entrega token" time="0.214" classname="1AutenticacionLoginInvalido401"/>
+  </testsuite>
+  <testsuite name="1. Autenticación / Login válido → 200 (guarda token)" id="217dbea2-bbd7-4c16-9b02-a7d53f596c19" timestamp="2026-12-02T20:59:42.497Z" tests="4" failures="0" errors="0" time="0.213">
+    <testcase name="Estado HTTP 200" time="0.213" classname="1AutenticacionLoginValido200GuardaToken"/>
+    <testcase name="Tiempo de respuesta &lt; 1000 ms" time="0.213" classname="1AutenticacionLoginValido200GuardaToken"/>
+    <testcase name="Cuerpo cumple el esquema JSON" time="0.213" classname="1AutenticacionLoginValido200GuardaToken"/>
+    <testcase name="Rol Administrador" time="0.213" classname="1AutenticacionLoginValido200GuardaToken"/>
+  </testsuite>
+  <testsuite name="1. Autenticación / Ruta protegida sin token → 401" id="a173843d-afd8-4bbd-916d-96bef0959e5a" timestamp="2026-12-02T20:59:42.497Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="Estado HTTP 401" time="0.002" classname="1AutenticacionRutaProtegidaSinToken401"/>
+    <testcase name="Tiempo de respuesta &lt; 1000 ms" time="0.002" classname="1AutenticacionRutaProtegidaSinToken401"/>
+    <testcase name="Cuerpo cumple el esquema JSON" time="0.002" classname="1AutenticacionRutaProtegidaSinToken401"/>
+  </testsuite>
+  <testsuite name="1. Autenticación / Ruta protegida con token inválido → 401" id="801fcfcb-a8f7-4d4a-b775-81ca668b1c70" timestamp="2026-12-02T20:59:42.497Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Estado HTTP 401" time="0.003" classname="1AutenticacionRutaProtegidaConTokenInvalido401"/>
+    <testcase name="Tiempo de respuesta &lt; 1000 ms" time="0.003" classname="1AutenticacionRutaProtegidaConTokenInvalido401"/>
+    <testcase name="Cuerpo cumple el esquema JSON" time="0.003" classname="1AutenticacionRutaProtegidaConTokenInvalido401"/>
+    <testcase name="Mensaje Token inválido" time="0.003" classname="1AutenticacionRutaProtegidaConTokenInvalido401"/>
+  </testsuite>
+  <testsuite name="1. Autenticación / Ruta protegida con token válido → 200" id="a87c6f2e-545b-4b46-974e-813c52905f9a" timestamp="2026-12-02T20:59:42.497Z" tests="3" failures="0" errors="0" time="0.007">
+    <testcase name="Estado HTTP 200" time="0.007" classname="1AutenticacionRutaProtegidaConTokenValido200"/>
+    <testcase name="Tiempo de respuesta &lt; 1000 ms" time="0.007" classname="1AutenticacionRutaProtegidaConTokenValido200"/>
+    <testcase name="Cuerpo cumple el esquema JSON" time="0.007" classname="1AutenticacionRutaProtegidaConTokenValido200"/>
+  </testsuite>
+  <testsuite name="1. Autenticación / GET /me" id="9a39951b-b80d-4947-88c8-5062666843a5" timestamp="2026-12-02T20:59:42.497Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="Estado HTTP 200" time="0.002" classname="1AutenticacionGetMe"/>
+    <testcase name="Tiempo de respuesta &lt; 1000 ms" time="0.002" classname="1AutenticacionGetMe"/>
+    <testcase name="Cuerpo cumple el esquema JSON" time="0.002" classname="1AutenticacionGetMe"/>
+    <testcase name="Es el usuario del login" time="0.002" classname="1AutenticacionGetMe"/>
+  </testsuite>
+  <testsuite name="1. Autenticación / Seguridad: GET /usuarios sin token debería ser 401" id="3d0cd831-d4c0-4026-a16a-6ed58ba8ffcd" timestamp="2026-12-02T20:59:42.497Z" tests="3" failures="2" errors="0" time="0.005">
+    <testcase name="Estado HTTP 401" time="0.005" classname="1AutenticacionSeguridadGetUsuariosSinTokenDeberiaSer401">
+      <failure type="AssertionFailure" message="expected response to have status code 401 but got 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 126225b5-f0f7-5532-b447-4b67c8eefc20.]]>
+        <![CDATA[Collection name: SCA ADO Oaxaca — Portafolio SQA (caja negra).]]>
+        <![CDATA[Request name: 1. Autenticación / Seguridad: GET /usuarios sin token debería ser 401.]]>
+        <![CDATA[Test description: Estado HTTP 401.]]>
+        <![CDATA[Error message: expected response to have status code 401 but got 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 401 but got 200
+   at Object.eval sandbox-script.js:1:8).]]>
+      </failure>
+    </testcase>
+    <testcase name="Tiempo de respuesta &lt; 1000 ms" time="0.005" classname="1AutenticacionSeguridadGetUsuariosSinTokenDeberiaSer401"/>
+    <testcase name="Cuerpo cumple el esquema JSON" time="0.005" classname="1AutenticacionSeguridadGetUsuariosSinTokenDeberiaSer401">
+      <failure type="AssertionFailure" message="expected data to satisfy schema but found following errors: &#xA;data should be object">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 126225b5-f0f7-5532-b447-4b67c8eefc20.]]>
+        <![CDATA[Collection name: SCA ADO Oaxaca — Portafolio SQA (caja negra).]]>
+        <![CDATA[Request name: 1. Autenticación / Seguridad: GET /usuarios sin token debería ser 401.]]>
+        <![CDATA[Test description: Cuerpo cumple el esquema JSON.]]>
+        <![CDATA[Error message: expected data to satisfy schema but found following errors: 
+data should be object.]]>
+        <![CDATA[Stacktrace: AssertionError: expected data to satisfy schema but found following errors: 
+data should be object
+   at Object.eval sandbox-script.js:3:8).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="2. Corridas / POST /corridas válido → 201 (guarda serie)" id="feecda91-ba14-4d8a-96ea-8f3945f98a15" timestamp="2026-12-02T20:59:42.497Z" tests="4" failures="0" errors="0" time="0.012">
+    <testcase name="Estado HTTP 201" time="0.012" classname="2CorridasPostCorridasValido201GuardaSerie"/>
+    <testcase name="Tiempo de respuesta &lt; 1000 ms" time="0.012" classname="2CorridasPostCorridasValido201GuardaSerie"/>
+    <testcase name="Cuerpo cumple el esquema JSON" time="0.012" classname="2CorridasPostCorridasValido201GuardaSerie"/>
+    <testcase name="Serie y necesidades guardadas" time="0.012" classname="2CorridasPostCorridasValido201GuardaSerie"/>
+  </testsuite>
+  <testsuite name="2. Corridas / POST /corridas inválido (serie no numérica) → 422" id="672bd4ad-6235-43f9-b004-e332136809f5" timestamp="2026-12-02T20:59:42.497Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="Estado HTTP 422" time="0.003" classname="2CorridasPostCorridasInvalidoSerieNoNumerica422"/>
+    <testcase name="Tiempo de respuesta &lt; 1000 ms" time="0.003" classname="2CorridasPostCorridasInvalidoSerieNoNumerica422"/>
+    <testcase name="Cuerpo cumple el esquema JSON" time="0.003" classname="2CorridasPostCorridasInvalidoSerieNoNumerica422"/>
+  </testsuite>
+  <testsuite name="2. Corridas / POST /corridas inválido (tipo inexistente) → 400" id="d99fddbc-688e-4399-9d69-8a7ae52312ab" timestamp="2026-12-02T20:59:42.497Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="Estado HTTP 400" time="0.004" classname="2CorridasPostCorridasInvalidoTipoInexistente400"/>
+    <testcase name="Tiempo de respuesta &lt; 1000 ms" time="0.004" classname="2CorridasPostCorridasInvalidoTipoInexistente400"/>
+    <testcase name="Cuerpo cumple el esquema JSON" time="0.004" classname="2CorridasPostCorridasInvalidoTipoInexistente400"/>
+  </testsuite>
+  <testsuite name="2. Corridas / POST /corridas duplicado → 409" id="9c7c3c11-2d66-4483-86c2-0e4e534d6eac" timestamp="2026-12-02T20:59:42.497Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Estado HTTP 409" time="0.003" classname="2CorridasPostCorridasDuplicado409"/>
+    <testcase name="Tiempo de respuesta &lt; 1000 ms" time="0.003" classname="2CorridasPostCorridasDuplicado409"/>
+    <testcase name="Cuerpo cumple el esquema JSON" time="0.003" classname="2CorridasPostCorridasDuplicado409"/>
+    <testcase name="Mensaje de duplicado" time="0.003" classname="2CorridasPostCorridasDuplicado409"/>
+  </testsuite>
+  <testsuite name="2. Corridas / GET /corridas/{serie}" id="8a91f281-a930-4586-bcd3-edeaf8359a85" timestamp="2026-12-02T20:59:42.497Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="Estado HTTP 200" time="0.004" classname="2CorridasGetCorridasSerie"/>
+    <testcase name="Tiempo de respuesta &lt; 1000 ms" time="0.004" classname="2CorridasGetCorridasSerie"/>
+    <testcase name="Cuerpo cumple el esquema JSON" time="0.004" classname="2CorridasGetCorridasSerie"/>
+    <testcase name="Es la corrida creada" time="0.004" classname="2CorridasGetCorridasSerie"/>
+  </testsuite>
+  <testsuite name="3. Flujo del patio / POST /movimientos (entrada a Diesel, guarda mov_id)" id="c4758ed9-1e8e-4a25-9d2b-7268362bc131" timestamp="2026-12-02T20:59:42.497Z" tests="3" failures="0" errors="0" time="0.014">
+    <testcase name="Estado HTTP 201" time="0.014" classname="3FlujoDelPatioPostMovimientosEntradaADieselGuardaMovId"/>
+    <testcase name="Tiempo de respuesta &lt; 1000 ms" time="0.014" classname="3FlujoDelPatioPostMovimientosEntradaADieselGuardaMovId"/>
+    <testcase name="Cuerpo cumple el esquema JSON" time="0.014" classname="3FlujoDelPatioPostMovimientosEntradaADieselGuardaMovId"/>
+  </testsuite>
+  <testsuite name="3. Flujo del patio / GET /camiones (camión en Diesel, guarda camion_id)" id="fe45c189-8d09-424e-8d55-b809eeb0c5ef" timestamp="2026-12-02T20:59:42.497Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="Estado HTTP 200" time="0.004" classname="3FlujoDelPatioGetCamionesCamionEnDieselGuardaCamionId"/>
+    <testcase name="Tiempo de respuesta &lt; 1000 ms" time="0.004" classname="3FlujoDelPatioGetCamionesCamionEnDieselGuardaCamionId"/>
+    <testcase name="Cuerpo cumple el esquema JSON" time="0.004" classname="3FlujoDelPatioGetCamionesCamionEnDieselGuardaCamionId"/>
+    <testcase name="El camión aparece en Diesel con su ruta" time="0.004" classname="3FlujoDelPatioGetCamionesCamionEnDieselGuardaCamionId"/>
+  </testsuite>
+  <testsuite name="3. Flujo del patio / POST /camiones/{serie}/avanzar → Ad-Blue" id="95950820-551d-4117-893f-ed6244a01971" timestamp="2026-12-02T20:59:42.497Z" tests="4" failures="0" errors="0" time="0.009">
+    <testcase name="Estado HTTP 200" time="0.009" classname="3FlujoDelPatioPostCamionesSerieAvanzarAdBlue"/>
+    <testcase name="Tiempo de respuesta &lt; 1000 ms" time="0.009" classname="3FlujoDelPatioPostCamionesSerieAvanzarAdBlue"/>
+    <testcase name="Cuerpo cumple el esquema JSON" time="0.009" classname="3FlujoDelPatioPostCamionesSerieAvanzarAdBlue"/>
+    <testcase name="Diesel → Ad-Blue" time="0.009" classname="3FlujoDelPatioPostCamionesSerieAvanzarAdBlue"/>
+  </testsuite>
+  <testsuite name="3. Flujo del patio / POST /camiones/{serie}/avanzar → Salida" id="6603043f-b75f-48c6-b165-d120d24c964d" timestamp="2026-12-02T20:59:42.497Z" tests="4" failures="0" errors="0" time="0.006">
+    <testcase name="Estado HTTP 200" time="0.006" classname="3FlujoDelPatioPostCamionesSerieAvanzarSalida"/>
+    <testcase name="Tiempo de respuesta &lt; 1000 ms" time="0.006" classname="3FlujoDelPatioPostCamionesSerieAvanzarSalida"/>
+    <testcase name="Cuerpo cumple el esquema JSON" time="0.006" classname="3FlujoDelPatioPostCamionesSerieAvanzarSalida"/>
+    <testcase name="Ad-Blue → Salida" time="0.006" classname="3FlujoDelPatioPostCamionesSerieAvanzarSalida"/>
+  </testsuite>
+  <testsuite name="3. Flujo del patio / GET /camiones (el camión ya salió del patio)" id="231ad303-31cc-4ddd-8993-373d6b70d627" timestamp="2026-12-02T20:59:42.497Z" tests="4" failures="0" errors="0" time="0.005">
+    <testcase name="Estado HTTP 200" time="0.005" classname="3FlujoDelPatioGetCamionesElCamionYaSalioDelPatio"/>
+    <testcase name="Tiempo de respuesta &lt; 1000 ms" time="0.005" classname="3FlujoDelPatioGetCamionesElCamionYaSalioDelPatio"/>
+    <testcase name="Cuerpo cumple el esquema JSON" time="0.005" classname="3FlujoDelPatioGetCamionesElCamionYaSalioDelPatio"/>
+    <testcase name="Ya no está en el patio" time="0.005" classname="3FlujoDelPatioGetCamionesElCamionYaSalioDelPatio"/>
+  </testsuite>
+</testsuites>

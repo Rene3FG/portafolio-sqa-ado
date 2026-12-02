@@ -1,0 +1,159 @@
+newman
+
+SCA ADO Oaxaca — Portafolio SQA (caja negra)
+
+❏ 0. Disponibilidad
+↳ GET /health
+  GET http://localhost:8000/health [200 OK, 164B, 23ms]
+  ✓  Estado HTTP 200
+  ✓  Tiempo de respuesta < 1000 ms
+  ✓  Cuerpo cumple el esquema JSON
+
+❏ 1. Autenticación
+↳ Login inválido → 401
+  POST http://localhost:8000/login [401 Unauthorized, 195B, 214ms]
+  ✓  Estado HTTP 401
+  ✓  Tiempo de respuesta < 1000 ms
+  ✓  Cuerpo cumple el esquema JSON
+  ✓  No entrega token
+
+↳ Login válido → 200 (guarda token)
+  POST http://localhost:8000/login [200 OK, 415B, 213ms]
+  ✓  Estado HTTP 200
+  ✓  Tiempo de respuesta < 1000 ms
+  ✓  Cuerpo cumple el esquema JSON
+  ✓  Rol Administrador
+
+↳ Ruta protegida sin token → 401
+  GET http://localhost:8000/camiones [401 Unauthorized, 188B, 2ms]
+  ✓  Estado HTTP 401
+  ✓  Tiempo de respuesta < 1000 ms
+  ✓  Cuerpo cumple el esquema JSON
+
+↳ Ruta protegida con token inválido → 401
+  GET http://localhost:8000/camiones [401 Unauthorized, 177B, 3ms]
+  ✓  Estado HTTP 401
+  ✓  Tiempo de respuesta < 1000 ms
+  ✓  Cuerpo cumple el esquema JSON
+  ✓  Mensaje Token inválido
+
+↳ Ruta protegida con token válido → 200
+  GET http://localhost:8000/camiones [200 OK, 580B, 7ms]
+  ✓  Estado HTTP 200
+  ✓  Tiempo de respuesta < 1000 ms
+  ✓  Cuerpo cumple el esquema JSON
+
+↳ GET /me
+  GET http://localhost:8000/me [200 OK, 208B, 2ms]
+  ✓  Estado HTTP 200
+  ✓  Tiempo de respuesta < 1000 ms
+  ✓  Cuerpo cumple el esquema JSON
+  ✓  Es el usuario del login
+
+↳ Seguridad: GET /usuarios sin token debería ser 401
+  GET http://localhost:8000/usuarios [200 OK, 1.12kB, 5ms]
+  1. Estado HTTP 401
+  ✓  Tiempo de respuesta < 1000 ms
+  2. Cuerpo cumple el esquema JSON
+
+❏ 2. Corridas
+↳ POST /corridas válido → 201 (guarda serie)
+  POST http://localhost:8000/corridas [201 Created, 623B, 12ms]
+  ✓  Estado HTTP 201
+  ✓  Tiempo de respuesta < 1000 ms
+  ✓  Cuerpo cumple el esquema JSON
+  ✓  Serie y necesidades guardadas
+
+↳ POST /corridas inválido (serie no numérica) → 422
+  POST http://localhost:8000/corridas [422 Unprocessable Entity, 308B, 3ms]
+  ✓  Estado HTTP 422
+  ✓  Tiempo de respuesta < 1000 ms
+  ✓  Cuerpo cumple el esquema JSON
+
+↳ POST /corridas inválido (tipo inexistente) → 400
+  POST http://localhost:8000/corridas [400 Bad Request, 183B, 4ms]
+  ✓  Estado HTTP 400
+  ✓  Tiempo de respuesta < 1000 ms
+  ✓  Cuerpo cumple el esquema JSON
+
+↳ POST /corridas duplicado → 409
+  POST http://localhost:8000/corridas [409 Conflict, 207B, 3ms]
+  ✓  Estado HTTP 409
+  ✓  Tiempo de respuesta < 1000 ms
+  ✓  Cuerpo cumple el esquema JSON
+  ✓  Mensaje de duplicado
+
+↳ GET /corridas/{serie}
+  GET http://localhost:8000/corridas/91455 [200 OK, 618B, 4ms]
+  ✓  Estado HTTP 200
+  ✓  Tiempo de respuesta < 1000 ms
+  ✓  Cuerpo cumple el esquema JSON
+  ✓  Es la corrida creada
+
+❏ 3. Flujo del patio
+↳ POST /movimientos (entrada a Diesel, guarda mov_id)
+  POST http://localhost:8000/movimientos [201 Created, 194B, 14ms]
+  ✓  Estado HTTP 201
+  ✓  Tiempo de respuesta < 1000 ms
+  ✓  Cuerpo cumple el esquema JSON
+
+↳ GET /camiones (camión en Diesel, guarda camion_id)
+  GET http://localhost:8000/camiones [200 OK, 762B, 4ms]
+  ✓  Estado HTTP 200
+  ✓  Tiempo de respuesta < 1000 ms
+  ✓  Cuerpo cumple el esquema JSON
+  ✓  El camión aparece en Diesel con su ruta
+
+↳ POST /camiones/{serie}/avanzar → Ad-Blue
+  POST http://localhost:8000/camiones/91455/avanzar [200 OK, 212B, 9ms]
+  ✓  Estado HTTP 200
+  ✓  Tiempo de respuesta < 1000 ms
+  ✓  Cuerpo cumple el esquema JSON
+  ✓  Diesel → Ad-Blue
+
+↳ POST /camiones/{serie}/avanzar → Salida
+  POST http://localhost:8000/camiones/91455/avanzar [200 OK, 212B, 6ms]
+  ✓  Estado HTTP 200
+  ✓  Tiempo de respuesta < 1000 ms
+  ✓  Cuerpo cumple el esquema JSON
+  ✓  Ad-Blue → Salida
+
+↳ GET /camiones (el camión ya salió del patio)
+  GET http://localhost:8000/camiones [200 OK, 580B, 5ms]
+  ✓  Estado HTTP 200
+  ✓  Tiempo de respuesta < 1000 ms
+  ✓  Cuerpo cumple el esquema JSON
+  ✓  Ya no está en el patio
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                18 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                18 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                19 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                65 │                2 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 943ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 4.36kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 29ms [min: 2ms, max: 214ms, s.d.: 65ms] │
+└────────────────────────────────────────────────────────────────┘
+
+[31m  # [39m[31m failure        [39m[31m detail                                                                         [39m
+[90m    [39m[90m                [39m[90m                                                                                [39m
+ 1.  AssertionError  Estado HTTP 401                                                                
+                     expected response to have status code 401 but got 200                          
+                     at assertion:0 in test-script                                                  
+                     inside "1. Autenticación / Seguridad: GET /usuarios sin token debería ser 401" 
+[90m    [39m[90m                [39m[90m                                                                                [39m
+ 2.  AssertionError  Cuerpo cumple el esquema JSON                                                  
+                     expected data to satisfy schema but found following errors:                    
+                     data should be object                                                          
+                     at assertion:2 in test-script                                                  
+                     inside "1. Autenticación / Seguridad: GET /usuarios sin token debería ser 401" 
