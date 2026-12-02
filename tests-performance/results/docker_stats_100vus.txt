@@ -1,0 +1,5 @@
+sca-perf-k6-run-4461b6651997 CPU=5.61% MEM=55.07MiB / 15.49GiB
+sca-perf-api-1 CPU=129.88% MEM=183.7MiB / 15.49GiB
+sca-perf-grafana-1 CPU=0.12% MEM=88.51MiB / 15.49GiB
+sca-perf-postgres-1 CPU=49.48% MEM=60.91MiB / 15.49GiB
+sca-perf-influxdb-1 CPU=0.03% MEM=100.8MiB / 15.49GiB

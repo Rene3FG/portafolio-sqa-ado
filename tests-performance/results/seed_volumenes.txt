@@ -1,0 +1,36 @@
+ setseed 
+---------
+ 
+(1 row)
+
+ setval 
+--------
+      6
+(1 row)
+
+ setval 
+--------
+      8
+(1 row)
+
+ setval 
+--------
+      3
+(1 row)
+
+        tabla        | filas 
+---------------------+-------
+ records activos hoy |   500
+ records             | 21562
+ trips               | 21562
+ movements           | 64286
+(4 rows)
+
+        tabla        | filas 
+---------------------+-------
+ records activos hoy |   500
+ records             | 21562
+ trips               | 21562
+ movements           | 64286
+(4 rows)
+

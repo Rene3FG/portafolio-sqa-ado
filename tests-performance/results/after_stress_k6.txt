@@ -1,0 +1,83 @@
+ Container sca-perf-postgres-1 Running 
+ Container sca-perf-api-1 Running 
+ Container sca-perf-influxdb-1 Running 
+ Container sca-perf-postgres-1 Waiting 
+ Container sca-perf-postgres-1 Healthy 
+ Container sca-perf-k6-run-53ee79297fab Creating 
+ Container sca-perf-k6-run-53ee79297fab Created 
+time="2026-12-02T21:23:08Z" level=warning msg="influxdb output has been deprecated and is planned for removal in k6 v3. We recommend using opentelemetry for all your metrics output."
+time="2026-12-02T21:28:24Z" level=warning msg="Request Failed" error="Post \"http://api:8000/camiones/5070/avanzar\": request timeout"
+time="2026-12-02T21:28:24Z" level=warning msg="Request Failed" error="Post \"http://api:8000/camiones/5040/avanzar\": request timeout"
+time="2026-12-02T21:28:24Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+time="2026-12-02T21:28:24Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+time="2026-12-02T21:28:24Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+time="2026-12-02T21:28:24Z" level=warning msg="Request Failed" error="Post \"http://api:8000/camiones/5088/avanzar\": request timeout"
+time="2026-12-02T21:28:24Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+time="2026-12-02T21:28:25Z" level=warning msg="Request Failed" error="Post \"http://api:8000/camiones/5052/avanzar\": request timeout"
+time="2026-12-02T21:28:25Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+time="2026-12-02T21:28:25Z" level=warning msg="Request Failed" error="Post \"http://api:8000/camiones/5082/avanzar\": request timeout"
+time="2026-12-02T21:28:25Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+time="2026-12-02T21:28:25Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+time="2026-12-02T21:28:25Z" level=warning msg="Request Failed" error="Post \"http://api:8000/camiones/5096/avanzar\": request timeout"
+time="2026-12-02T21:28:25Z" level=warning msg="Request Failed" error="Post \"http://api:8000/camiones/5011/avanzar\": request timeout"
+time="2026-12-02T21:28:25Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+time="2026-12-02T21:28:26Z" level=warning msg="Request Failed" error="Post \"http://api:8000/camiones/5048/avanzar\": request timeout"
+time="2026-12-02T21:28:26Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+time="2026-12-02T21:28:26Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+time="2026-12-02T21:28:26Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+time="2026-12-02T21:28:26Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+time="2026-12-02T21:28:26Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+time="2026-12-02T21:28:26Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+time="2026-12-02T21:28:26Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+time="2026-12-02T21:28:26Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+time="2026-12-02T21:28:26Z" level=warning msg="Request Failed" error="Post \"http://api:8000/camiones/5048/avanzar\": request timeout"
+time="2026-12-02T21:28:27Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+time="2026-12-02T21:28:27Z" level=warning msg="Request Failed" error="Post \"http://api:8000/camiones/5094/avanzar\": request timeout"
+time="2026-12-02T21:28:27Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+time="2026-12-02T21:28:27Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+time="2026-12-02T21:28:27Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+time="2026-12-02T21:28:27Z" level=warning msg="Request Failed" error="Post \"http://api:8000/camiones/5014/avanzar\": request timeout"
+time="2026-12-02T21:28:27Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+time="2026-12-02T21:28:28Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+time="2026-12-02T21:28:28Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+time="2026-12-02T21:28:28Z" level=warning msg="Request Failed" error="Get \"http://api:8000/camiones\": request timeout"
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✗ 'p(95)<500' p(95)=26.92s
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.31%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 12253  36.58259/s
+    checks_succeeded...: 99.68% 12215 out of 12253
+    checks_failed......: 0.31%  38 out of 12253
+
+    ✗ estado 2xx
+      ↳  99% — ✓ 12215 / ✗ 38
+
+    HTTP
+    http_req_duration..............: avg=7.47s min=8.72ms med=4.38s max=1m0s   p(90)=21.38s p(95)=26.92s p(99)=43.67s
+      { expected_response:true }...: avg=7.32s min=8.72ms med=4.34s max=59.73s p(90)=21.14s p(95)=26.58s p(99)=39.07s
+    http_req_failed................: 0.31%  38 out of 12254
+    http_reqs......................: 12254  36.585576/s
+
+    EXECUTION
+    iteration_duration.............: avg=8.47s min=1s     med=5.38s max=1m1s   p(90)=22.38s p(95)=27.92s p(99)=44.67s
+    iterations.....................: 12253  36.58259/s
+    vus............................: 4      min=2           max=800
+    vus_max........................: 800    min=800         max=800
+
+    NETWORK
+    data_received..................: 1.7 GB 5.2 MB/s
+    data_sent......................: 3.7 MB 11 kB/s
+
+
+
+time="2026-12-02T21:28:43Z" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"
+

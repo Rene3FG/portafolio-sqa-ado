@@ -1,0 +1,274 @@
+{
+  "before_load": {
+    "inicio_ms": 1796245671092,
+    "fin_ms": 1796245943331,
+    "codigo_k6": 0,
+    "global": {
+      "peticiones": 6284,
+      "rps": 23.2,
+      "p50_ms": 72.0,
+      "p90_ms": 135.4,
+      "p95_ms": 157.4,
+      "p99_ms": 207.5,
+      "prom_ms": 78.4,
+      "max_ms": 260.6,
+      "tasa_error_pct": 0,
+      "fallidas": 0,
+      "bytes_recibidos": 893937182,
+      "bytes_por_peticion": 142256.1,
+      "iteraciones": 6283,
+      "vus_max": 30
+    },
+    "por_endpoint": {
+      "GET /camiones": {
+        "peticiones": 2552,
+        "p95_ms": 185.0,
+        "prom_ms": 111.5,
+        "tasa_error_pct": 0
+      },
+      "GET /corridas": {
+        "peticiones": 1519,
+        "p95_ms": 122.3,
+        "prom_ms": 66.7,
+        "tasa_error_pct": 0
+      },
+      "GET /registros": {
+        "peticiones": 1568,
+        "p95_ms": 98.5,
+        "prom_ms": 51.8,
+        "tasa_error_pct": 0
+      },
+      "POST /camiones/{serie}/avanzar": {
+        "peticiones": 644,
+        "p95_ms": 115.5,
+        "prom_ms": 39.0,
+        "tasa_error_pct": 0
+      }
+    }
+  },
+  "before_stress": {
+    "inicio_ms": 1796245956206,
+    "fin_ms": 1796246298166,
+    "codigo_k6": 99,
+    "global": {
+      "peticiones": 11201,
+      "rps": 32.91,
+      "p50_ms": 4300.0,
+      "p90_ms": 23864.6,
+      "p95_ms": 30238.5,
+      "p99_ms": 53178.7,
+      "prom_ms": 8424.5,
+      "max_ms": 60001.1,
+      "tasa_error_pct": 0.616,
+      "fallidas": 69,
+      "bytes_recibidos": 1598878401,
+      "bytes_por_peticion": 142744.3,
+      "iteraciones": 11200,
+      "vus_max": 800
+    },
+    "por_endpoint": {
+      "GET /camiones": {
+        "peticiones": 4532,
+        "p95_ms": 31279.8,
+        "prom_ms": 12087.3,
+        "tasa_error_pct": 1.192
+      },
+      "GET /corridas": {
+        "peticiones": 2764,
+        "p95_ms": 11306.8,
+        "prom_ms": 4637.9,
+        "tasa_error_pct": 0
+      },
+      "GET /registros": {
+        "peticiones": 2818,
+        "p95_ms": 11348.9,
+        "prom_ms": 4952.2,
+        "tasa_error_pct": 0
+      },
+      "POST /camiones/{serie}/avanzar": {
+        "peticiones": 1086,
+        "p95_ms": 31363.1,
+        "prom_ms": 11794.5,
+        "tasa_error_pct": 1.381
+      }
+    },
+    "escalones": [
+      {
+        "vus": 50,
+        "vus_medidos": 50,
+        "peticiones": 1417,
+        "rps": 35.4,
+        "p95_ms": 778.0,
+        "tasa_error_pct": 0.07
+      },
+      {
+        "vus": 100,
+        "vus_medidos": 103,
+        "peticiones": 1394,
+        "rps": 34.9,
+        "p95_ms": 3033.9,
+        "tasa_error_pct": 0
+      },
+      {
+        "vus": 200,
+        "vus_medidos": 206,
+        "peticiones": 1378,
+        "rps": 34.5,
+        "p95_ms": 7673.7,
+        "tasa_error_pct": 0
+      },
+      {
+        "vus": 400,
+        "vus_medidos": 413,
+        "peticiones": 1277,
+        "rps": 31.9,
+        "p95_ms": 18288.7,
+        "tasa_error_pct": 0
+      },
+      {
+        "vus": 800,
+        "vus_medidos": 800,
+        "peticiones": 1299,
+        "rps": 32.5,
+        "p95_ms": 39186.4,
+        "tasa_error_pct": 0
+      }
+    ]
+  },
+  "after_load": {
+    "inicio_ms": 1796246301651,
+    "fin_ms": 1796246573757,
+    "codigo_k6": 0,
+    "global": {
+      "peticiones": 6401,
+      "rps": 23.63,
+      "p50_ms": 49.0,
+      "p90_ms": 104.7,
+      "p95_ms": 125.2,
+      "p99_ms": 169.8,
+      "prom_ms": 58.5,
+      "max_ms": 237.3,
+      "tasa_error_pct": 0,
+      "fallidas": 0,
+      "bytes_recibidos": 922827860,
+      "bytes_por_peticion": 144169.3,
+      "iteraciones": 6400,
+      "vus_max": 30
+    },
+    "por_endpoint": {
+      "GET /camiones": {
+        "peticiones": 2522,
+        "p95_ms": 132.0,
+        "prom_ms": 59.5,
+        "tasa_error_pct": 0
+      },
+      "GET /corridas": {
+        "peticiones": 1620,
+        "p95_ms": 128.7,
+        "prom_ms": 67.8,
+        "tasa_error_pct": 0
+      },
+      "GET /registros": {
+        "peticiones": 1628,
+        "p95_ms": 105.4,
+        "prom_ms": 52.8,
+        "tasa_error_pct": 0
+      },
+      "POST /camiones/{serie}/avanzar": {
+        "peticiones": 630,
+        "p95_ms": 139.5,
+        "prom_ms": 45.2,
+        "tasa_error_pct": 0
+      }
+    }
+  },
+  "after_stress": {
+    "inicio_ms": 1796246586987,
+    "fin_ms": 1796246923491,
+    "codigo_k6": 99,
+    "global": {
+      "peticiones": 12254,
+      "rps": 36.59,
+      "p50_ms": 4381.7,
+      "p90_ms": 21384.7,
+      "p95_ms": 26921.1,
+      "p99_ms": 43671.2,
+      "prom_ms": 7474.5,
+      "max_ms": 60000.9,
+      "tasa_error_pct": 0.31,
+      "fallidas": 38,
+      "bytes_recibidos": 1748266194,
+      "bytes_por_peticion": 142669.0,
+      "iteraciones": 12253,
+      "vus_max": 800
+    },
+    "por_endpoint": {
+      "GET /camiones": {
+        "peticiones": 4923,
+        "p95_ms": 28341.5,
+        "prom_ms": 10640.5,
+        "tasa_error_pct": 0.488
+      },
+      "GET /corridas": {
+        "peticiones": 3044,
+        "p95_ms": 10605.4,
+        "prom_ms": 4206.0,
+        "tasa_error_pct": 0
+      },
+      "GET /registros": {
+        "peticiones": 3053,
+        "p95_ms": 10670.0,
+        "prom_ms": 4227.6,
+        "tasa_error_pct": 0
+      },
+      "POST /camiones/{serie}/avanzar": {
+        "peticiones": 1233,
+        "p95_ms": 28389.8,
+        "prom_ms": 10948.0,
+        "tasa_error_pct": 1.135
+      }
+    },
+    "escalones": [
+      {
+        "vus": 50,
+        "vus_medidos": 50,
+        "peticiones": 1540,
+        "rps": 38.5,
+        "p95_ms": 571.9,
+        "tasa_error_pct": 0
+      },
+      {
+        "vus": 100,
+        "vus_medidos": 100,
+        "peticiones": 1481,
+        "rps": 37.0,
+        "p95_ms": 2732.5,
+        "tasa_error_pct": 0.07
+      },
+      {
+        "vus": 200,
+        "vus_medidos": 200,
+        "peticiones": 1502,
+        "rps": 37.5,
+        "p95_ms": 6687.9,
+        "tasa_error_pct": 0
+      },
+      {
+        "vus": 400,
+        "vus_medidos": 400,
+        "peticiones": 1489,
+        "rps": 37.2,
+        "p95_ms": 14880.0,
+        "tasa_error_pct": 0
+      },
+      {
+        "vus": 800,
+        "vus_medidos": 800,
+        "peticiones": 1473,
+        "rps": 36.8,
+        "p95_ms": 36144.0,
+        "tasa_error_pct": 0.07
+      }
+    ]
+  }
+}

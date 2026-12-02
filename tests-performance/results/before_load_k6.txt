@@ -1,0 +1,45 @@
+ Container sca-perf-influxdb-1 Running 
+ Container sca-perf-postgres-1 Running 
+ Container sca-perf-api-1 Running 
+ Container sca-perf-postgres-1 Waiting 
+ Container sca-perf-postgres-1 Healthy 
+ Container sca-perf-k6-run-02f302069a0a Creating 
+ Container sca-perf-k6-run-02f302069a0a Created 
+time="2026-12-02T21:07:52Z" level=warning msg="influxdb output has been deprecated and is planned for removal in k6 v3. We recommend using opentelemetry for all your metrics output."
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✓ 'p(95)<500' p(95)=157.41ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 6283    23.197808/s
+    checks_succeeded...: 100.00% 6283 out of 6283
+    checks_failed......: 0.00%   0 out of 6283
+
+    ✓ estado 2xx
+
+    HTTP
+    http_req_duration..............: avg=78.36ms min=4.23ms med=71.97ms max=260.61ms p(90)=135.41ms p(95)=157.41ms p(99)=207.51ms
+      { expected_response:true }...: avg=78.36ms min=4.23ms med=71.97ms max=260.61ms p(90)=135.41ms p(95)=157.41ms p(99)=207.51ms
+    http_req_failed................: 0.00%  0 out of 6284
+    http_reqs......................: 6284   23.2015/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.07s   min=1s     med=1.07s   max=1.26s    p(90)=1.13s    p(95)=1.15s    p(99)=1.2s    
+    iterations.....................: 6283   23.197808/s
+    vus............................: 2      min=1         max=30
+    vus_max........................: 30     min=30        max=30
+
+    NETWORK
+    data_received..................: 894 MB 3.3 MB/s
+    data_sent......................: 1.9 MB 7.1 kB/s
+
+
+
