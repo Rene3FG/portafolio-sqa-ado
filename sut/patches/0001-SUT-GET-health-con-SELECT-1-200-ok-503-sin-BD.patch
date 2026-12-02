@@ -1,0 +1,42 @@
+From 608925124cc4e4f0304da141d4fc58a730c82397 Mon Sep 17 00:00:00 2001
+From: Rene3FG <renefuengu@gmail.com>
+Date: Wed, 2 Dec 2026 14:54:10 -0600
+Subject: [PATCH] SUT: GET /health con SELECT 1 (200 ok / 503 sin BD)
+
+---
+ api.py | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/api.py b/api.py
+index 11fc97a..dbfac5b 100644
+--- a/api.py
++++ b/api.py
+@@ -11,6 +11,7 @@ from contextlib import contextmanager, asynccontextmanager
+ 
+ from fastapi import FastAPI, HTTPException, Query, Depends
+ from fastapi.middleware.cors import CORSMiddleware
++from fastapi.responses import JSONResponse
+ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+ from pydantic import BaseModel
+ from sqlalchemy import create_engine, text
+@@ -247,6 +248,17 @@ app.add_middleware(
+     allow_headers=["*"],
+ )
+ 
++@app.get("/health", summary="Estado de la API y de la conexión a la base de datos")
++def health():
++    """200 {"status":"ok","db":"ok"} si `SELECT 1` responde; 503 si la BD no está disponible.
++    Sin autenticación: lo usan el smoke test, Docker (healthcheck) y el balanceador."""
++    try:
++        with db() as conn:
++            conn.execute(text("SELECT 1"))
++    except Exception:
++        return JSONResponse(status_code=503, content={"status": "error", "db": "error"})
++    return {"status": "ok", "db": "ok"}
++
+ import chat
+ app.include_router(chat.crear_router(get_current_user, get_operador_area, db,
+                                      AREA_DISPLAY_TO_DB, AREA_DB_TO_DISPLAY))
+-- 
+2.34.1
+

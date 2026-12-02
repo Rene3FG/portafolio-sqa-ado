@@ -15,4 +15,17 @@ El repositorio ADO-Project no pertenece al autor de este portafolio: no se crear
 ramas ni se hizo push en él. Todos los cambios hechos durante la auditoría se
 aplican aquí, sobre `sut/`, en commits separados, y se exportan como parches en
 [`patches/`](patches/) (`git format-patch`) para poder aplicarlos al proyecto
-original con `git am` (desde la raíz de ADO-Project: `git am -p2 sut/patches/*.patch`).
+original con `git am`. Los parches se generaron con `--relative=sut`, así que sus rutas son las del
+repositorio original:
+
+```bash
+cd ADO-Project && git checkout Excel
+git am /ruta/al/portafolio-sqa-ado/sut/patches/*.patch
+```
+
+| Parche | Commit en este repo | Cambio |
+|---|---|---|
+| [`0001-SUT-GET-health-…patch`](patches/0001-SUT-GET-health-con-SELECT-1-200-ok-503-sin-BD.patch) | `6089251` | `GET /health` (200 / 503) |
+| [`0002-SUT-migration_008-…patch`](patches/0002-SUT-migration_008-ndices-de-rendimiento-en-movements.patch) | `98922e2` | `migration_008_indices_rendimiento.sql` |
+
+Se verificó con `git apply --check` que ambos aplican limpio sobre `8bd3af6`.
