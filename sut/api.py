@@ -11,6 +11,7 @@ from contextlib import contextmanager, asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Query, Depends
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel
 from sqlalchemy import create_engine, text
@@ -246,6 +247,17 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.get("/health", summary="Estado de la API y de la conexión a la base de datos")
+def health():
+    """200 {"status":"ok","db":"ok"} si `SELECT 1` responde; 503 si la BD no está disponible.
+    Sin autenticación: lo usan el smoke test, Docker (healthcheck) y el balanceador."""
+    try:
+        with db() as conn:
+            conn.execute(text("SELECT 1"))
+    except Exception:
+        return JSONResponse(status_code=503, content={"status": "error", "db": "error"})
+    return {"status": "ok", "db": "ok"}
 
 import chat
 app.include_router(chat.crear_router(get_current_user, get_operador_area, db,
