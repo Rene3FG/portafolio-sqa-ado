@@ -1,0 +1,17 @@
+# Análisis SonarCloud en cada push a main. Requiere el secreto SONAR_TOKEN en el repo.
+name: SonarCloud
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  sonar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: https://sonarcloud.io

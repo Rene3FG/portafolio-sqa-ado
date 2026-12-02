@@ -1,0 +1,180 @@
+analiticas.py
+    LOC: 183
+    LLOC: 101
+    SLOC: 136
+    Comments: 7
+    Single comments: 7
+    Multi: 14
+    Blank: 26
+    - Comment Stats
+        (C % L): 4%
+        (C % S): 5%
+        (C + M % L): 11%
+api.py
+    LOC: 1228
+    LLOC: 786
+    SLOC: 991
+    Comments: 52
+    Single comments: 47
+    Multi: 8
+    Blank: 182
+    - Comment Stats
+        (C % L): 4%
+        (C % S): 5%
+        (C + M % L): 5%
+chat.py
+    LOC: 204
+    LLOC: 157
+    SLOC: 160
+    Comments: 6
+    Single comments: 6
+    Multi: 7
+    Blank: 31
+    - Comment Stats
+        (C % L): 3%
+        (C % S): 4%
+        (C + M % L): 6%
+chat_tools.py
+    LOC: 251
+    LLOC: 165
+    SLOC: 206
+    Comments: 3
+    Single comments: 4
+    Multi: 8
+    Blank: 33
+    - Comment Stats
+        (C % L): 1%
+        (C % S): 1%
+        (C + M % L): 4%
+checkin.py
+    LOC: 257
+    LLOC: 137
+    SLOC: 190
+    Comments: 8
+    Single comments: 8
+    Multi: 20
+    Blank: 39
+    - Comment Stats
+        (C % L): 3%
+        (C % S): 4%
+        (C + M % L): 11%
+config.py
+    LOC: 24
+    LLOC: 8
+    SLOC: 15
+    Comments: 5
+    Single comments: 4
+    Multi: 0
+    Blank: 5
+    - Comment Stats
+        (C % L): 21%
+        (C % S): 33%
+        (C + M % L): 21%
+db_client.py
+    LOC: 291
+    LLOC: 100
+    SLOC: 199
+    Comments: 26
+    Single comments: 28
+    Multi: 27
+    Blank: 37
+    - Comment Stats
+        (C % L): 9%
+        (C % S): 13%
+        (C + M % L): 18%
+main.py
+    LOC: 23
+    LLOC: 15
+    SLOC: 15
+    Comments: 2
+    Single comments: 2
+    Multi: 0
+    Blank: 6
+    - Comment Stats
+        (C % L): 9%
+        (C % S): 13%
+        (C + M % L): 9%
+mapping.py
+    LOC: 292
+    LLOC: 76
+    SLOC: 241
+    Comments: 26
+    Single comments: 13
+    Multi: 6
+    Blank: 32
+    - Comment Stats
+        (C % L): 9%
+        (C % S): 11%
+        (C + M % L): 11%
+routing.py
+    LOC: 42
+    LLOC: 18
+    SLOC: 25
+    Comments: 4
+    Single comments: 4
+    Multi: 6
+    Blank: 7
+    - Comment Stats
+        (C % L): 10%
+        (C % S): 16%
+        (C + M % L): 24%
+sheets_client.py
+    LOC: 94
+    LLOC: 56
+    SLOC: 50
+    Comments: 3
+    Single comments: 5
+    Multi: 26
+    Blank: 13
+    - Comment Stats
+        (C % L): 3%
+        (C % S): 6%
+        (C + M % L): 31%
+sync_engine.py
+    LOC: 551
+    LLOC: 289
+    SLOC: 384
+    Comments: 29
+    Single comments: 37
+    Multi: 33
+    Blank: 97
+    - Comment Stats
+        (C % L): 5%
+        (C % S): 8%
+        (C + M % L): 11%
+sync_once.py
+    LOC: 4
+    LLOC: 3
+    SLOC: 3
+    Comments: 0
+    Single comments: 0
+    Multi: 0
+    Blank: 1
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+tiempo.py
+    LOC: 20
+    LLOC: 9
+    SLOC: 7
+    Comments: 0
+    Single comments: 1
+    Multi: 6
+    Blank: 6
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 30%
+** Total **
+    LOC: 3464
+    LLOC: 1920
+    SLOC: 2622
+    Comments: 171
+    Single comments: 166
+    Multi: 161
+    Blank: 515
+    - Comment Stats
+        (C % L): 5%
+        (C % S): 7%
+        (C + M % L): 10%

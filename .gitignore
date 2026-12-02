@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+.env
+*.env
+!*.env.example
+sut/demo/demo.env
+sut/credentials/
+node_modules/
+.ruff_cache/

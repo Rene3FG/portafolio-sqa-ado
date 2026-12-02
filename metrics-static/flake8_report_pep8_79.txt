@@ -1,0 +1,554 @@
+analiticas.py:1:80: E501 line too long (82 > 79 characters)
+analiticas.py:7:80: E501 line too long (82 > 79 characters)
+analiticas.py:11:80: E501 line too long (85 > 79 characters)
+analiticas.py:12:80: E501 line too long (83 > 79 characters)
+analiticas.py:23:80: E501 line too long (87 > 79 characters)
+analiticas.py:24:80: E501 line too long (118 > 79 characters)
+analiticas.py:25:80: E501 line too long (92 > 79 characters)
+analiticas.py:30:80: E501 line too long (83 > 79 characters)
+analiticas.py:33:80: E501 line too long (97 > 79 characters)
+analiticas.py:46:80: E501 line too long (80 > 79 characters)
+analiticas.py:49:80: E501 line too long (86 > 79 characters)
+analiticas.py:53:80: E501 line too long (96 > 79 characters)
+analiticas.py:55:80: E501 line too long (90 > 79 characters)
+analiticas.py:61:9: E128 continuation line under-indented for visual indent
+analiticas.py:66:80: E501 line too long (97 > 79 characters)
+analiticas.py:67:80: E501 line too long (85 > 79 characters)
+analiticas.py:71:80: E501 line too long (85 > 79 characters)
+analiticas.py:76:80: E501 line too long (80 > 79 characters)
+analiticas.py:85:80: E501 line too long (104 > 79 characters)
+analiticas.py:86:80: E501 line too long (94 > 79 characters)
+analiticas.py:88:80: E501 line too long (92 > 79 characters)
+analiticas.py:90:80: E501 line too long (101 > 79 characters)
+analiticas.py:91:80: E501 line too long (80 > 79 characters)
+analiticas.py:93:80: E501 line too long (92 > 79 characters)
+analiticas.py:99:80: E501 line too long (89 > 79 characters)
+analiticas.py:100:80: E501 line too long (92 > 79 characters)
+analiticas.py:106:80: E501 line too long (82 > 79 characters)
+analiticas.py:115:80: E501 line too long (82 > 79 characters)
+analiticas.py:118:80: E501 line too long (98 > 79 characters)
+analiticas.py:127:80: E501 line too long (105 > 79 characters)
+analiticas.py:130:80: E501 line too long (96 > 79 characters)
+analiticas.py:132:80: E501 line too long (89 > 79 characters)
+analiticas.py:133:80: E501 line too long (91 > 79 characters)
+analiticas.py:134:9: E128 continuation line under-indented for visual indent
+analiticas.py:147:80: E501 line too long (84 > 79 characters)
+analiticas.py:150:80: E501 line too long (101 > 79 characters)
+analiticas.py:157:80: E501 line too long (81 > 79 characters)
+analiticas.py:159:80: E501 line too long (80 > 79 characters)
+analiticas.py:160:80: E501 line too long (85 > 79 characters)
+analiticas.py:161:80: E501 line too long (86 > 79 characters)
+analiticas.py:169:80: E501 line too long (81 > 79 characters)
+analiticas.py:175:80: E501 line too long (94 > 79 characters)
+analiticas.py:176:80: E501 line too long (86 > 79 characters)
+api.py:39:1: E302 expected 2 blank lines, found 1
+api.py:40:80: E501 line too long (84 > 79 characters)
+api.py:43:1: E302 expected 2 blank lines, found 1
+api.py:47:80: E501 line too long (84 > 79 characters)
+api.py:53:1: E302 expected 2 blank lines, found 1
+api.py:60:1: E302 expected 2 blank lines, found 1
+api.py:69:80: E501 line too long (81 > 79 characters)
+api.py:73:80: E501 line too long (90 > 79 characters)
+api.py:76:1: E305 expected 2 blank lines after class or function definition, found 1
+api.py:78:1: E302 expected 2 blank lines, found 1
+api.py:84:1: E302 expected 2 blank lines, found 1
+api.py:87:1: E302 expected 2 blank lines, found 1
+api.py:94:40: E221 multiple spaces before operator
+api.py:95:40: E221 multiple spaces before operator
+api.py:96:40: E221 multiple spaces before operator
+api.py:97:40: E221 multiple spaces before operator
+api.py:98:40: E221 multiple spaces before operator
+api.py:99:40: E221 multiple spaces before operator
+api.py:100:40: E221 multiple spaces before operator
+api.py:101:40: E221 multiple spaces before operator
+api.py:102:40: E221 multiple spaces before operator
+api.py:103:40: E221 multiple spaces before operator
+api.py:104:40: E221 multiple spaces before operator
+api.py:105:40: E221 multiple spaces before operator
+api.py:106:40: E221 multiple spaces before operator
+api.py:107:40: E221 multiple spaces before operator
+api.py:109:1: E302 expected 2 blank lines, found 1
+api.py:126:1: E302 expected 2 blank lines, found 1
+api.py:127:35: E221 multiple spaces before operator
+api.py:131:1: E302 expected 2 blank lines, found 1
+api.py:136:1: E302 expected 2 blank lines, found 1
+api.py:137:33: E221 multiple spaces before operator
+api.py:138:34: E221 multiple spaces before operator
+api.py:141:1: E302 expected 2 blank lines, found 1
+api.py:145:1: E302 expected 2 blank lines, found 1
+api.py:149:1: E302 expected 2 blank lines, found 1
+api.py:158:1: E302 expected 2 blank lines, found 1
+api.py:165:1: E302 expected 2 blank lines, found 1
+api.py:169:1: E302 expected 2 blank lines, found 1
+api.py:172:1: E302 expected 2 blank lines, found 1
+api.py:173:36: E221 multiple spaces before operator
+api.py:176:37: E221 multiple spaces before operator
+api.py:178:1: E302 expected 2 blank lines, found 1
+api.py:179:30: E221 multiple spaces before operator
+api.py:179:80: E501 line too long (85 > 79 characters)
+api.py:182:1: E302 expected 2 blank lines, found 1
+api.py:219:1: E302 expected 2 blank lines, found 1
+api.py:239:80: E501 line too long (80 > 79 characters)
+api.py:250:1: E402 module level import not at top of file
+api.py:286:1: E302 expected 2 blank lines, found 1
+api.py:287:80: E501 line too long (102 > 79 characters)
+api.py:297:1: E302 expected 2 blank lines, found 1
+api.py:307:80: E501 line too long (92 > 79 characters)
+api.py:310:1: E302 expected 2 blank lines, found 1
+api.py:334:80: E501 line too long (88 > 79 characters)
+api.py:344:1: E302 expected 2 blank lines, found 1
+api.py:344:80: E501 line too long (107 > 79 characters)
+api.py:352:80: E501 line too long (95 > 79 characters)
+api.py:370:80: E501 line too long (80 > 79 characters)
+api.py:375:80: E501 line too long (87 > 79 characters)
+api.py:377:80: E501 line too long (81 > 79 characters)
+api.py:379:80: E501 line too long (81 > 79 characters)
+api.py:380:80: E501 line too long (91 > 79 characters)
+api.py:390:80: E501 line too long (84 > 79 characters)
+api.py:391:80: E501 line too long (97 > 79 characters)
+api.py:392:80: E501 line too long (83 > 79 characters)
+api.py:403:1: E302 expected 2 blank lines, found 1
+api.py:403:80: E501 line too long (80 > 79 characters)
+api.py:408:80: E501 line too long (113 > 79 characters)
+api.py:412:1: E302 expected 2 blank lines, found 1
+api.py:417:80: E501 line too long (113 > 79 characters)
+api.py:420:80: E501 line too long (91 > 79 characters)
+api.py:424:80: E501 line too long (90 > 79 characters)
+api.py:433:1: E302 expected 2 blank lines, found 1
+api.py:442:1: E302 expected 2 blank lines, found 1
+api.py:442:80: E501 line too long (80 > 79 characters)
+api.py:443:80: E501 line too long (113 > 79 characters)
+api.py:451:80: E501 line too long (90 > 79 characters)
+api.py:457:80: E501 line too long (90 > 79 characters)
+api.py:459:80: E501 line too long (80 > 79 characters)
+api.py:480:1: E302 expected 2 blank lines, found 1
+api.py:482:80: E501 line too long (89 > 79 characters)
+api.py:483:80: E501 line too long (89 > 79 characters)
+api.py:484:80: E501 line too long (88 > 79 characters)
+api.py:489:80: E501 line too long (87 > 79 characters)
+api.py:490:80: E501 line too long (85 > 79 characters)
+api.py:492:80: E501 line too long (96 > 79 characters)
+api.py:502:80: E501 line too long (82 > 79 characters)
+api.py:526:1: E302 expected 2 blank lines, found 1
+api.py:526:80: E501 line too long (90 > 79 characters)
+api.py:527:80: E501 line too long (105 > 79 characters)
+api.py:530:80: E501 line too long (93 > 79 characters)
+api.py:531:80: E501 line too long (100 > 79 characters)
+api.py:538:80: E501 line too long (86 > 79 characters)
+api.py:542:80: E501 line too long (90 > 79 characters)
+api.py:547:80: E501 line too long (116 > 79 characters)
+api.py:561:80: E501 line too long (114 > 79 characters)
+api.py:562:80: E501 line too long (94 > 79 characters)
+api.py:569:80: E501 line too long (87 > 79 characters)
+api.py:571:1: E302 expected 2 blank lines, found 1
+api.py:573:80: E501 line too long (87 > 79 characters)
+api.py:577:1: E302 expected 2 blank lines, found 1
+api.py:578:80: E501 line too long (118 > 79 characters)
+api.py:587:80: E501 line too long (93 > 79 characters)
+api.py:588:80: E501 line too long (94 > 79 characters)
+api.py:590:80: E501 line too long (82 > 79 characters)
+api.py:599:1: E302 expected 2 blank lines, found 1
+api.py:599:80: E501 line too long (90 > 79 characters)
+api.py:600:80: E501 line too long (97 > 79 characters)
+api.py:605:80: E501 line too long (93 > 79 characters)
+api.py:606:80: E501 line too long (94 > 79 characters)
+api.py:624:80: E501 line too long (97 > 79 characters)
+api.py:626:80: E501 line too long (89 > 79 characters)
+api.py:630:1: E302 expected 2 blank lines, found 1
+api.py:630:80: E501 line too long (87 > 79 characters)
+api.py:631:80: E501 line too long (88 > 79 characters)
+api.py:635:80: E501 line too long (80 > 79 characters)
+api.py:637:80: E501 line too long (81 > 79 characters)
+api.py:641:1: E302 expected 2 blank lines, found 1
+api.py:642:80: E501 line too long (102 > 79 characters)
+api.py:645:80: E501 line too long (83 > 79 characters)
+api.py:651:1: E302 expected 2 blank lines, found 1
+api.py:652:80: E501 line too long (84 > 79 characters)
+api.py:661:80: E501 line too long (82 > 79 characters)
+api.py:664:80: E501 line too long (110 > 79 characters)
+api.py:693:80: E501 line too long (86 > 79 characters)
+api.py:704:80: E501 line too long (85 > 79 characters)
+api.py:717:1: E302 expected 2 blank lines, found 1
+api.py:717:80: E501 line too long (89 > 79 characters)
+api.py:722:80: E501 line too long (95 > 79 characters)
+api.py:725:80: E501 line too long (85 > 79 characters)
+api.py:744:80: E501 line too long (86 > 79 characters)
+api.py:749:80: E501 line too long (118 > 79 characters)
+api.py:751:80: E501 line too long (80 > 79 characters)
+api.py:761:1: E302 expected 2 blank lines, found 1
+api.py:761:80: E501 line too long (84 > 79 characters)
+api.py:765:1: E302 expected 2 blank lines, found 1
+api.py:770:80: E501 line too long (80 > 79 characters)
+api.py:783:80: E501 line too long (107 > 79 characters)
+api.py:784:80: E501 line too long (90 > 79 characters)
+api.py:787:80: E501 line too long (80 > 79 characters)
+api.py:797:80: E501 line too long (101 > 79 characters)
+api.py:800:80: E501 line too long (84 > 79 characters)
+api.py:813:80: E501 line too long (108 > 79 characters)
+api.py:816:80: E501 line too long (90 > 79 characters)
+api.py:840:80: E501 line too long (84 > 79 characters)
+api.py:842:80: E501 line too long (93 > 79 characters)
+api.py:844:80: E501 line too long (100 > 79 characters)
+api.py:850:80: E501 line too long (92 > 79 characters)
+api.py:859:1: E302 expected 2 blank lines, found 1
+api.py:862:1: E302 expected 2 blank lines, found 1
+api.py:862:80: E501 line too long (80 > 79 characters)
+api.py:863:80: E501 line too long (121 > 79 characters)
+api.py:871:80: E501 line too long (105 > 79 characters)
+api.py:872:80: E501 line too long (89 > 79 characters)
+api.py:873:80: E501 line too long (85 > 79 characters)
+api.py:875:1: E302 expected 2 blank lines, found 1
+api.py:875:80: E501 line too long (80 > 79 characters)
+api.py:876:80: E501 line too long (95 > 79 characters)
+api.py:882:80: E501 line too long (93 > 79 characters)
+api.py:888:80: E501 line too long (99 > 79 characters)
+api.py:895:1: E305 expected 2 blank lines after class or function definition, found 1
+api.py:895:80: E501 line too long (83 > 79 characters)
+api.py:907:80: E501 line too long (88 > 79 characters)
+api.py:935:1: E302 expected 2 blank lines, found 1
+api.py:935:80: E501 line too long (86 > 79 characters)
+api.py:937:80: E501 line too long (80 > 79 characters)
+api.py:945:80: E501 line too long (102 > 79 characters)
+api.py:948:1: E302 expected 2 blank lines, found 1
+api.py:954:80: E501 line too long (81 > 79 characters)
+api.py:959:1: E305 expected 2 blank lines after class or function definition, found 1
+api.py:966:1: E302 expected 2 blank lines, found 1
+api.py:966:80: E501 line too long (82 > 79 characters)
+api.py:974:80: E501 line too long (90 > 79 characters)
+api.py:979:80: E501 line too long (91 > 79 characters)
+api.py:980:68: E272 multiple spaces before keyword
+api.py:980:80: E501 line too long (91 > 79 characters)
+api.py:992:19: E221 multiple spaces before operator
+api.py:993:21: E221 multiple spaces before operator
+api.py:993:45: E221 multiple spaces before operator
+api.py:993:80: E501 line too long (91 > 79 characters)
+api.py:995:80: E501 line too long (93 > 79 characters)
+api.py:1007:80: E501 line too long (98 > 79 characters)
+api.py:1008:80: E501 line too long (90 > 79 characters)
+api.py:1009:80: E501 line too long (88 > 79 characters)
+api.py:1012:80: E501 line too long (95 > 79 characters)
+api.py:1013:80: E501 line too long (91 > 79 characters)
+api.py:1014:80: E501 line too long (99 > 79 characters)
+api.py:1015:80: E501 line too long (92 > 79 characters)
+api.py:1037:80: E501 line too long (85 > 79 characters)
+api.py:1041:80: E501 line too long (103 > 79 characters)
+api.py:1073:80: E501 line too long (86 > 79 characters)
+api.py:1076:1: E302 expected 2 blank lines, found 1
+api.py:1080:80: E501 line too long (91 > 79 characters)
+api.py:1094:80: E501 line too long (97 > 79 characters)
+api.py:1099:1: E302 expected 2 blank lines, found 1
+api.py:1099:80: E501 line too long (94 > 79 characters)
+api.py:1109:80: E501 line too long (108 > 79 characters)
+api.py:1112:46: E702 multiple statements on one line (semicolon)
+api.py:1115:52: E702 multiple statements on one line (semicolon)
+api.py:1115:80: E501 line too long (91 > 79 characters)
+api.py:1117:50: E702 multiple statements on one line (semicolon)
+api.py:1117:80: E501 line too long (87 > 79 characters)
+api.py:1120:80: E501 line too long (91 > 79 characters)
+api.py:1122:80: E501 line too long (115 > 79 characters)
+api.py:1123:80: E501 line too long (86 > 79 characters)
+api.py:1124:55: E702 multiple statements on one line (semicolon)
+api.py:1124:80: E501 line too long (97 > 79 characters)
+api.py:1127:80: E501 line too long (92 > 79 characters)
+api.py:1130:1: E302 expected 2 blank lines, found 1
+api.py:1130:80: E501 line too long (83 > 79 characters)
+api.py:1134:80: E501 line too long (84 > 79 characters)
+api.py:1140:1: E302 expected 2 blank lines, found 1
+api.py:1140:80: E501 line too long (94 > 79 characters)
+api.py:1141:80: E501 line too long (94 > 79 characters)
+api.py:1153:80: E501 line too long (89 > 79 characters)
+api.py:1155:80: E501 line too long (88 > 79 characters)
+api.py:1159:80: E501 line too long (106 > 79 characters)
+api.py:1160:80: E501 line too long (120 > 79 characters)
+api.py:1163:80: E501 line too long (93 > 79 characters)
+api.py:1165:80: E501 line too long (93 > 79 characters)
+api.py:1175:1: E302 expected 2 blank lines, found 1
+api.py:1180:80: E501 line too long (87 > 79 characters)
+api.py:1186:80: E501 line too long (83 > 79 characters)
+api.py:1200:80: E501 line too long (97 > 79 characters)
+api.py:1205:1: E302 expected 2 blank lines, found 1
+api.py:1217:80: E501 line too long (87 > 79 characters)
+api.py:1223:80: E501 line too long (94 > 79 characters)
+chat.py:23:80: E501 line too long (89 > 79 characters)
+chat.py:24:80: E501 line too long (85 > 79 characters)
+chat.py:26:80: E501 line too long (97 > 79 characters)
+chat.py:27:80: E501 line too long (84 > 79 characters)
+chat.py:29:80: E501 line too long (82 > 79 characters)
+chat.py:30:80: E501 line too long (91 > 79 characters)
+chat.py:31:80: E501 line too long (92 > 79 characters)
+chat.py:32:80: E501 line too long (93 > 79 characters)
+chat.py:38:80: E501 line too long (88 > 79 characters)
+chat.py:42:80: E501 line too long (84 > 79 characters)
+chat.py:61:80: E501 line too long (99 > 79 characters)
+chat.py:69:80: E501 line too long (80 > 79 characters)
+chat.py:74:80: E501 line too long (94 > 79 characters)
+chat.py:75:80: E501 line too long (93 > 79 characters)
+chat.py:91:80: E501 line too long (100 > 79 characters)
+chat.py:94:80: E501 line too long (82 > 79 characters)
+chat.py:96:80: E501 line too long (97 > 79 characters)
+chat.py:98:80: E501 line too long (88 > 79 characters)
+chat.py:99:80: E501 line too long (84 > 79 characters)
+chat.py:104:80: E501 line too long (94 > 79 characters)
+chat.py:106:80: E501 line too long (86 > 79 characters)
+chat.py:113:80: E501 line too long (96 > 79 characters)
+chat.py:114:80: E501 line too long (85 > 79 characters)
+chat.py:115:80: E501 line too long (87 > 79 characters)
+chat.py:133:80: E501 line too long (84 > 79 characters)
+chat.py:157:80: E501 line too long (80 > 79 characters)
+chat.py:158:80: E501 line too long (92 > 79 characters)
+chat.py:164:80: E501 line too long (101 > 79 characters)
+chat.py:172:80: E501 line too long (90 > 79 characters)
+chat.py:176:80: E501 line too long (95 > 79 characters)
+chat.py:188:80: E501 line too long (89 > 79 characters)
+chat.py:189:80: E501 line too long (80 > 79 characters)
+chat.py:191:80: E501 line too long (96 > 79 characters)
+chat.py:192:80: E501 line too long (84 > 79 characters)
+chat.py:198:80: E501 line too long (100 > 79 characters)
+chat_tools.py:4:80: E501 line too long (83 > 79 characters)
+chat_tools.py:8:80: E501 line too long (81 > 79 characters)
+chat_tools.py:19:80: E501 line too long (80 > 79 characters)
+chat_tools.py:32:80: E501 line too long (96 > 79 characters)
+chat_tools.py:37:80: E501 line too long (99 > 79 characters)
+chat_tools.py:41:80: E501 line too long (102 > 79 characters)
+chat_tools.py:43:80: E501 line too long (87 > 79 characters)
+chat_tools.py:45:80: E501 line too long (104 > 79 characters)
+chat_tools.py:49:80: E501 line too long (99 > 79 characters)
+chat_tools.py:55:80: E501 line too long (88 > 79 characters)
+chat_tools.py:61:80: E501 line too long (86 > 79 characters)
+chat_tools.py:70:80: E501 line too long (97 > 79 characters)
+chat_tools.py:71:80: E501 line too long (91 > 79 characters)
+chat_tools.py:119:80: E501 line too long (97 > 79 characters)
+chat_tools.py:122:80: E501 line too long (88 > 79 characters)
+chat_tools.py:129:80: E501 line too long (88 > 79 characters)
+chat_tools.py:135:80: E501 line too long (88 > 79 characters)
+chat_tools.py:136:80: E501 line too long (82 > 79 characters)
+chat_tools.py:138:80: E501 line too long (93 > 79 characters)
+chat_tools.py:142:80: E501 line too long (87 > 79 characters)
+chat_tools.py:145:80: E501 line too long (97 > 79 characters)
+chat_tools.py:166:80: E501 line too long (86 > 79 characters)
+chat_tools.py:174:80: E501 line too long (84 > 79 characters)
+chat_tools.py:175:80: E501 line too long (86 > 79 characters)
+chat_tools.py:190:80: E501 line too long (99 > 79 characters)
+chat_tools.py:206:80: E501 line too long (87 > 79 characters)
+chat_tools.py:214:80: E501 line too long (99 > 79 characters)
+chat_tools.py:217:80: E501 line too long (86 > 79 characters)
+chat_tools.py:218:80: E501 line too long (80 > 79 characters)
+chat_tools.py:219:80: E501 line too long (96 > 79 characters)
+chat_tools.py:224:80: E501 line too long (88 > 79 characters)
+chat_tools.py:226:80: E501 line too long (82 > 79 characters)
+chat_tools.py:227:80: E501 line too long (103 > 79 characters)
+chat_tools.py:241:80: E501 line too long (88 > 79 characters)
+checkin.py:36:1: E302 expected 2 blank lines, found 1
+checkin.py:37:80: E501 line too long (108 > 79 characters)
+checkin.py:42:80: E501 line too long (80 > 79 characters)
+checkin.py:45:80: E501 line too long (91 > 79 characters)
+checkin.py:51:80: E501 line too long (82 > 79 characters)
+checkin.py:53:80: E501 line too long (83 > 79 characters)
+checkin.py:64:80: E501 line too long (88 > 79 characters)
+checkin.py:69:80: E501 line too long (86 > 79 characters)
+checkin.py:75:80: E501 line too long (93 > 79 characters)
+checkin.py:77:80: E501 line too long (88 > 79 characters)
+checkin.py:79:80: E501 line too long (98 > 79 characters)
+checkin.py:80:80: E501 line too long (90 > 79 characters)
+checkin.py:84:80: E501 line too long (101 > 79 characters)
+checkin.py:86:80: E501 line too long (84 > 79 characters)
+checkin.py:88:1: E305 expected 2 blank lines after class or function definition, found 1
+checkin.py:101:80: E501 line too long (83 > 79 characters)
+checkin.py:114:80: E501 line too long (95 > 79 characters)
+checkin.py:115:80: E501 line too long (91 > 79 characters)
+checkin.py:140:80: E501 line too long (88 > 79 characters)
+checkin.py:142:80: E501 line too long (82 > 79 characters)
+checkin.py:146:80: E501 line too long (81 > 79 characters)
+checkin.py:158:80: E501 line too long (95 > 79 characters)
+checkin.py:160:80: E501 line too long (90 > 79 characters)
+checkin.py:163:80: E501 line too long (88 > 79 characters)
+checkin.py:165:80: E501 line too long (80 > 79 characters)
+checkin.py:176:80: E501 line too long (93 > 79 characters)
+checkin.py:181:80: E501 line too long (86 > 79 characters)
+checkin.py:185:80: E501 line too long (92 > 79 characters)
+checkin.py:189:80: E501 line too long (91 > 79 characters)
+checkin.py:191:80: E501 line too long (88 > 79 characters)
+checkin.py:200:80: E501 line too long (82 > 79 characters)
+checkin.py:211:80: E501 line too long (94 > 79 characters)
+checkin.py:214:80: E501 line too long (82 > 79 characters)
+checkin.py:226:80: E501 line too long (82 > 79 characters)
+checkin.py:232:80: E501 line too long (80 > 79 characters)
+checkin.py:233:80: E501 line too long (95 > 79 characters)
+checkin.py:239:80: E501 line too long (96 > 79 characters)
+checkin.py:244:80: E501 line too long (91 > 79 characters)
+checkin.py:251:80: E501 line too long (84 > 79 characters)
+config.py:7:15: E221 multiple spaces before operator
+config.py:7:80: E501 line too long (97 > 79 characters)
+config.py:8:18: E221 multiple spaces before operator
+config.py:10:80: E501 line too long (94 > 79 characters)
+config.py:20:10: W291 trailing whitespace
+config.py:21:80: E501 line too long (88 > 79 characters)
+db_client.py:4:1: F401 'datetime.date' imported but unused
+db_client.py:34:1: E302 expected 2 blank lines, found 1
+db_client.py:44:1: E302 expected 2 blank lines, found 1
+db_client.py:53:80: E501 line too long (94 > 79 characters)
+db_client.py:59:1: E302 expected 2 blank lines, found 1
+db_client.py:65:80: E501 line too long (94 > 79 characters)
+db_client.py:75:80: E501 line too long (108 > 79 characters)
+db_client.py:82:80: E501 line too long (93 > 79 characters)
+db_client.py:83:80: E501 line too long (87 > 79 characters)
+db_client.py:103:80: E501 line too long (81 > 79 characters)
+db_client.py:104:80: E501 line too long (80 > 79 characters)
+db_client.py:109:80: E501 line too long (80 > 79 characters)
+db_client.py:118:1: E302 expected 2 blank lines, found 1
+db_client.py:154:80: E501 line too long (96 > 79 characters)
+db_client.py:169:80: E501 line too long (100 > 79 characters)
+db_client.py:190:80: E501 line too long (80 > 79 characters)
+db_client.py:201:1: E302 expected 2 blank lines, found 1
+db_client.py:202:80: E501 line too long (84 > 79 characters)
+db_client.py:216:1: E302 expected 2 blank lines, found 1
+db_client.py:219:80: E501 line too long (88 > 79 characters)
+db_client.py:223:21: W291 trailing whitespace
+db_client.py:225:1: E302 expected 2 blank lines, found 1
+db_client.py:227:80: E501 line too long (82 > 79 characters)
+db_client.py:230:80: E501 line too long (80 > 79 characters)
+db_client.py:245:80: E501 line too long (101 > 79 characters)
+db_client.py:263:1: E302 expected 2 blank lines, found 1
+db_client.py:271:80: E501 line too long (80 > 79 characters)
+db_client.py:285:1: E302 expected 2 blank lines, found 1
+db_client.py:286:80: E501 line too long (83 > 79 characters)
+main.py:7:80: E501 line too long (86 > 79 characters)
+main.py:9:1: E302 expected 2 blank lines, found 1
+main.py:10:80: E501 line too long (83 > 79 characters)
+main.py:22:1: E305 expected 2 blank lines after class or function definition, found 1
+mapping.py:3:1: F401 'config.SPREADSHEET_ID' imported but unused
+mapping.py:16:33: W291 trailing whitespace
+mapping.py:21:1: E302 expected 2 blank lines, found 1
+mapping.py:28:1: E302 expected 2 blank lines, found 1
+mapping.py:35:1: E302 expected 2 blank lines, found 1
+mapping.py:36:80: E501 line too long (82 > 79 characters)
+mapping.py:37:80: E501 line too long (88 > 79 characters)
+mapping.py:45:1: E302 expected 2 blank lines, found 1
+mapping.py:46:80: E501 line too long (91 > 79 characters)
+mapping.py:53:1: E302 expected 2 blank lines, found 1
+mapping.py:54:80: E501 line too long (82 > 79 characters)
+mapping.py:60:1: E302 expected 2 blank lines, found 1
+mapping.py:67:1: E302 expected 2 blank lines, found 1
+mapping.py:68:80: E501 line too long (92 > 79 characters)
+mapping.py:73:80: E501 line too long (89 > 79 characters)
+mapping.py:88:80: E501 line too long (82 > 79 characters)
+mapping.py:95:28: E272 multiple spaces before keyword
+mapping.py:101:80: E501 line too long (84 > 79 characters)
+mapping.py:102:22: E272 multiple spaces before keyword
+mapping.py:102:80: E501 line too long (87 > 79 characters)
+mapping.py:137:1: E302 expected 2 blank lines, found 1
+mapping.py:138:80: E501 line too long (88 > 79 characters)
+mapping.py:154:80: E501 line too long (86 > 79 characters)
+mapping.py:155:80: E501 line too long (81 > 79 characters)
+mapping.py:157:80: E501 line too long (91 > 79 characters)
+mapping.py:160:1: E305 expected 2 blank lines after class or function definition, found 1
+mapping.py:160:7: E221 multiple spaces before operator
+mapping.py:161:8: E221 multiple spaces before operator
+mapping.py:162:9: E221 multiple spaces before operator
+mapping.py:181:80: E501 line too long (82 > 79 characters)
+mapping.py:243:80: E501 line too long (80 > 79 characters)
+mapping.py:291:34: W291 trailing whitespace
+routing.py:8:80: E501 line too long (98 > 79 characters)
+routing.py:22:80: E501 line too long (80 > 79 characters)
+sheets_client.py:13:1: E302 expected 2 blank lines, found 1
+sheets_client.py:14:80: E501 line too long (81 > 79 characters)
+sheets_client.py:21:80: E501 line too long (87 > 79 characters)
+sheets_client.py:67:80: E501 line too long (84 > 79 characters)
+sync_engine.py:9:1: F401 'config.SYNC_INTERVAL_SECONDS' imported but unused
+sync_engine.py:15:1: F401 'mapping.PLANEACION' imported but unused
+sync_engine.py:15:1: F401 'mapping.CENTRAL' imported but unused
+sync_engine.py:15:1: F401 'mapping.DIESEL' imported but unused
+sync_engine.py:15:1: F401 'mapping.ADDBLUE' imported but unused
+sync_engine.py:15:1: F401 'mapping.TALLER' imported but unused
+sync_engine.py:15:1: F401 'mapping.DESFOGUE' imported but unused
+sync_engine.py:15:1: F401 'mapping.LAVADO_EXTERIOR' imported but unused
+sync_engine.py:15:1: F401 'mapping.LAVADO_INTERIOR' imported but unused
+sync_engine.py:15:1: F401 'mapping.TIEMPOS' imported but unused
+sync_engine.py:15:1: F401 'mapping.KPIS' imported but unused
+sync_engine.py:74:80: E501 line too long (82 > 79 characters)
+sync_engine.py:92:80: E501 line too long (82 > 79 characters)
+sync_engine.py:118:5: F401 'mapping.parse_float' imported but unused
+sync_engine.py:118:5: F401 'mapping.excel_serial_to_datetime' imported but unused
+sync_engine.py:118:80: E501 line too long (84 > 79 characters)
+sync_engine.py:129:80: E501 line too long (118 > 79 characters)
+sync_engine.py:130:80: E501 line too long (87 > 79 characters)
+sync_engine.py:131:80: E501 line too long (100 > 79 characters)
+sync_engine.py:141:80: E501 line too long (87 > 79 characters)
+sync_engine.py:145:80: E501 line too long (111 > 79 characters)
+sync_engine.py:153:17: E221 multiple spaces before operator
+sync_engine.py:153:44: E272 multiple spaces before keyword
+sync_engine.py:153:57: E221 multiple spaces before operator
+sync_engine.py:158:80: E501 line too long (84 > 79 characters)
+sync_engine.py:161:80: E501 line too long (82 > 79 characters)
+sync_engine.py:169:80: E501 line too long (94 > 79 characters)
+sync_engine.py:174:5: F401 'mapping.parse_int' imported but unused
+sync_engine.py:174:5: F401 'mapping.parse_float' imported but unused
+sync_engine.py:174:5: F401 'mapping.parse_bool' imported but unused
+sync_engine.py:174:5: F401 'mapping.parse_time_str' imported but unused
+sync_engine.py:174:5: F401 'mapping.excel_serial_to_datetime' imported but unused
+sync_engine.py:174:80: E501 line too long (100 > 79 characters)
+sync_engine.py:195:5: F401 'mapping.parse_int' imported but unused
+sync_engine.py:195:5: F401 'mapping.parse_bool' imported but unused
+sync_engine.py:195:5: F401 'mapping.parse_float' imported but unused
+sync_engine.py:195:5: F401 'mapping.parse_time_str' imported but unused
+sync_engine.py:195:5: F401 'mapping.excel_serial_to_datetime' imported but unused
+sync_engine.py:195:80: E501 line too long (100 > 79 characters)
+sync_engine.py:210:5: F401 'datetime.date' imported but unused
+sync_engine.py:219:80: E501 line too long (100 > 79 characters)
+sync_engine.py:228:80: E501 line too long (93 > 79 characters)
+sync_engine.py:234:80: E501 line too long (90 > 79 characters)
+sync_engine.py:237:11: E221 multiple spaces before operator
+sync_engine.py:239:11: E221 multiple spaces before operator
+sync_engine.py:243:80: E501 line too long (89 > 79 characters)
+sync_engine.py:248:80: E501 line too long (107 > 79 characters)
+sync_engine.py:272:80: E501 line too long (83 > 79 characters)
+sync_engine.py:273:80: E501 line too long (83 > 79 characters)
+sync_engine.py:275:80: E501 line too long (84 > 79 characters)
+sync_engine.py:280:80: E501 line too long (89 > 79 characters)
+sync_engine.py:281:80: E501 line too long (81 > 79 characters)
+sync_engine.py:303:15: E221 multiple spaces before operator
+sync_engine.py:313:1: E303 too many blank lines (3)
+sync_engine.py:315:1: E302 expected 2 blank lines, found 3
+sync_engine.py:334:27: E231 missing whitespace after ','
+sync_engine.py:334:37: E231 missing whitespace after ','
+sync_engine.py:334:46: E231 missing whitespace after ','
+sync_engine.py:334:57: E231 missing whitespace after ','
+sync_engine.py:334:75: E231 missing whitespace after ','
+sync_engine.py:334:80: E501 line too long (94 > 79 characters)
+sync_engine.py:345:80: E501 line too long (84 > 79 characters)
+sync_engine.py:351:80: E501 line too long (92 > 79 characters)
+sync_engine.py:352:28: E221 multiple spaces before operator
+sync_engine.py:379:9: F401 'datetime.date' imported but unused
+sync_engine.py:384:80: E501 line too long (80 > 79 characters)
+sync_engine.py:402:80: E501 line too long (84 > 79 characters)
+sync_engine.py:409:80: E501 line too long (98 > 79 characters)
+sync_engine.py:410:80: E501 line too long (86 > 79 characters)
+sync_engine.py:421:80: E501 line too long (102 > 79 characters)
+sync_engine.py:428:80: E501 line too long (86 > 79 characters)
+sync_engine.py:449:80: E501 line too long (80 > 79 characters)
+sync_engine.py:453:1: E303 too many blank lines (3)
+sync_engine.py:455:80: E501 line too long (83 > 79 characters)
+sync_engine.py:457:9: F401 'datetime.date' imported but unused
+sync_engine.py:460:80: E501 line too long (81 > 79 characters)
+sync_engine.py:465:80: E501 line too long (86 > 79 characters)
+sync_engine.py:496:80: E501 line too long (87 > 79 characters)
+sync_engine.py:516:80: E501 line too long (109 > 79 characters)
+sync_engine.py:530:80: E501 line too long (82 > 79 characters)
+sync_engine.py:533:80: E501 line too long (88 > 79 characters)
+sync_engine.py:538:80: E501 line too long (81 > 79 characters)
+sync_engine.py:546:80: E501 line too long (98 > 79 characters)
+sync_engine.py:549:80: E501 line too long (86 > 79 characters)
+tiempo.py:15:80: E501 line too long (85 > 79 characters)
+2     E128 continuation line under-indented for visual indent
+34    E221 multiple spaces before operator
+5     E231 missing whitespace after ','
+4     E272 multiple spaces before keyword
+73    E302 expected 2 blank lines, found 1
+2     E303 too many blank lines (3)
+6     E305 expected 2 blank lines after class or function definition, found 1
+1     E402 module level import not at top of file
+378   E501 line too long (82 > 79 characters)
+4     E702 multiple statements on one line (semicolon)
+28    F401 'datetime.date' imported but unused
+4     W291 trailing whitespace
+541

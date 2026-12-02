@@ -1,0 +1,177 @@
+analiticas.py:61:9: E128 continuation line under-indented for visual indent
+analiticas.py:134:9: E128 continuation line under-indented for visual indent
+api.py:39:1: E302 expected 2 blank lines, found 1
+api.py:43:1: E302 expected 2 blank lines, found 1
+api.py:53:1: E302 expected 2 blank lines, found 1
+api.py:60:1: E302 expected 2 blank lines, found 1
+api.py:76:1: E305 expected 2 blank lines after class or function definition, found 1
+api.py:78:1: E302 expected 2 blank lines, found 1
+api.py:84:1: E302 expected 2 blank lines, found 1
+api.py:87:1: E302 expected 2 blank lines, found 1
+api.py:94:40: E221 multiple spaces before operator
+api.py:95:40: E221 multiple spaces before operator
+api.py:96:40: E221 multiple spaces before operator
+api.py:97:40: E221 multiple spaces before operator
+api.py:98:40: E221 multiple spaces before operator
+api.py:99:40: E221 multiple spaces before operator
+api.py:100:40: E221 multiple spaces before operator
+api.py:101:40: E221 multiple spaces before operator
+api.py:102:40: E221 multiple spaces before operator
+api.py:103:40: E221 multiple spaces before operator
+api.py:104:40: E221 multiple spaces before operator
+api.py:105:40: E221 multiple spaces before operator
+api.py:106:40: E221 multiple spaces before operator
+api.py:107:40: E221 multiple spaces before operator
+api.py:109:1: E302 expected 2 blank lines, found 1
+api.py:126:1: E302 expected 2 blank lines, found 1
+api.py:127:35: E221 multiple spaces before operator
+api.py:131:1: E302 expected 2 blank lines, found 1
+api.py:136:1: E302 expected 2 blank lines, found 1
+api.py:137:33: E221 multiple spaces before operator
+api.py:138:34: E221 multiple spaces before operator
+api.py:141:1: E302 expected 2 blank lines, found 1
+api.py:145:1: E302 expected 2 blank lines, found 1
+api.py:149:1: E302 expected 2 blank lines, found 1
+api.py:158:1: E302 expected 2 blank lines, found 1
+api.py:165:1: E302 expected 2 blank lines, found 1
+api.py:169:1: E302 expected 2 blank lines, found 1
+api.py:172:1: E302 expected 2 blank lines, found 1
+api.py:173:36: E221 multiple spaces before operator
+api.py:176:37: E221 multiple spaces before operator
+api.py:178:1: E302 expected 2 blank lines, found 1
+api.py:179:30: E221 multiple spaces before operator
+api.py:182:1: E302 expected 2 blank lines, found 1
+api.py:219:1: E302 expected 2 blank lines, found 1
+api.py:250:1: E402 module level import not at top of file
+api.py:286:1: E302 expected 2 blank lines, found 1
+api.py:297:1: E302 expected 2 blank lines, found 1
+api.py:310:1: E302 expected 2 blank lines, found 1
+api.py:344:1: E302 expected 2 blank lines, found 1
+api.py:403:1: E302 expected 2 blank lines, found 1
+api.py:412:1: E302 expected 2 blank lines, found 1
+api.py:433:1: E302 expected 2 blank lines, found 1
+api.py:442:1: E302 expected 2 blank lines, found 1
+api.py:480:1: E302 expected 2 blank lines, found 1
+api.py:526:1: E302 expected 2 blank lines, found 1
+api.py:571:1: E302 expected 2 blank lines, found 1
+api.py:577:1: E302 expected 2 blank lines, found 1
+api.py:599:1: E302 expected 2 blank lines, found 1
+api.py:630:1: E302 expected 2 blank lines, found 1
+api.py:641:1: E302 expected 2 blank lines, found 1
+api.py:651:1: E302 expected 2 blank lines, found 1
+api.py:717:1: E302 expected 2 blank lines, found 1
+api.py:761:1: E302 expected 2 blank lines, found 1
+api.py:765:1: E302 expected 2 blank lines, found 1
+api.py:859:1: E302 expected 2 blank lines, found 1
+api.py:862:1: E302 expected 2 blank lines, found 1
+api.py:863:121: E501 line too long (121 > 120 characters)
+api.py:875:1: E302 expected 2 blank lines, found 1
+api.py:895:1: E305 expected 2 blank lines after class or function definition, found 1
+api.py:935:1: E302 expected 2 blank lines, found 1
+api.py:948:1: E302 expected 2 blank lines, found 1
+api.py:959:1: E305 expected 2 blank lines after class or function definition, found 1
+api.py:966:1: E302 expected 2 blank lines, found 1
+api.py:980:68: E272 multiple spaces before keyword
+api.py:992:19: E221 multiple spaces before operator
+api.py:993:21: E221 multiple spaces before operator
+api.py:993:45: E221 multiple spaces before operator
+api.py:1076:1: E302 expected 2 blank lines, found 1
+api.py:1099:1: E302 expected 2 blank lines, found 1
+api.py:1112:46: E702 multiple statements on one line (semicolon)
+api.py:1115:52: E702 multiple statements on one line (semicolon)
+api.py:1117:50: E702 multiple statements on one line (semicolon)
+api.py:1124:55: E702 multiple statements on one line (semicolon)
+api.py:1130:1: E302 expected 2 blank lines, found 1
+api.py:1140:1: E302 expected 2 blank lines, found 1
+api.py:1175:1: E302 expected 2 blank lines, found 1
+api.py:1205:1: E302 expected 2 blank lines, found 1
+checkin.py:36:1: E302 expected 2 blank lines, found 1
+checkin.py:88:1: E305 expected 2 blank lines after class or function definition, found 1
+config.py:7:15: E221 multiple spaces before operator
+config.py:8:18: E221 multiple spaces before operator
+config.py:20:10: W291 trailing whitespace
+db_client.py:4:1: F401 'datetime.date' imported but unused
+db_client.py:34:1: E302 expected 2 blank lines, found 1
+db_client.py:44:1: E302 expected 2 blank lines, found 1
+db_client.py:59:1: E302 expected 2 blank lines, found 1
+db_client.py:118:1: E302 expected 2 blank lines, found 1
+db_client.py:201:1: E302 expected 2 blank lines, found 1
+db_client.py:216:1: E302 expected 2 blank lines, found 1
+db_client.py:223:21: W291 trailing whitespace
+db_client.py:225:1: E302 expected 2 blank lines, found 1
+db_client.py:263:1: E302 expected 2 blank lines, found 1
+db_client.py:285:1: E302 expected 2 blank lines, found 1
+main.py:9:1: E302 expected 2 blank lines, found 1
+main.py:22:1: E305 expected 2 blank lines after class or function definition, found 1
+mapping.py:3:1: F401 'config.SPREADSHEET_ID' imported but unused
+mapping.py:16:33: W291 trailing whitespace
+mapping.py:21:1: E302 expected 2 blank lines, found 1
+mapping.py:28:1: E302 expected 2 blank lines, found 1
+mapping.py:35:1: E302 expected 2 blank lines, found 1
+mapping.py:45:1: E302 expected 2 blank lines, found 1
+mapping.py:53:1: E302 expected 2 blank lines, found 1
+mapping.py:60:1: E302 expected 2 blank lines, found 1
+mapping.py:67:1: E302 expected 2 blank lines, found 1
+mapping.py:95:28: E272 multiple spaces before keyword
+mapping.py:102:22: E272 multiple spaces before keyword
+mapping.py:137:1: E302 expected 2 blank lines, found 1
+mapping.py:160:1: E305 expected 2 blank lines after class or function definition, found 1
+mapping.py:160:7: E221 multiple spaces before operator
+mapping.py:161:8: E221 multiple spaces before operator
+mapping.py:162:9: E221 multiple spaces before operator
+mapping.py:291:34: W291 trailing whitespace
+sheets_client.py:13:1: E302 expected 2 blank lines, found 1
+sync_engine.py:9:1: F401 'config.SYNC_INTERVAL_SECONDS' imported but unused
+sync_engine.py:15:1: F401 'mapping.PLANEACION' imported but unused
+sync_engine.py:15:1: F401 'mapping.CENTRAL' imported but unused
+sync_engine.py:15:1: F401 'mapping.DIESEL' imported but unused
+sync_engine.py:15:1: F401 'mapping.ADDBLUE' imported but unused
+sync_engine.py:15:1: F401 'mapping.TALLER' imported but unused
+sync_engine.py:15:1: F401 'mapping.DESFOGUE' imported but unused
+sync_engine.py:15:1: F401 'mapping.LAVADO_EXTERIOR' imported but unused
+sync_engine.py:15:1: F401 'mapping.LAVADO_INTERIOR' imported but unused
+sync_engine.py:15:1: F401 'mapping.TIEMPOS' imported but unused
+sync_engine.py:15:1: F401 'mapping.KPIS' imported but unused
+sync_engine.py:118:5: F401 'mapping.parse_float' imported but unused
+sync_engine.py:118:5: F401 'mapping.excel_serial_to_datetime' imported but unused
+sync_engine.py:153:17: E221 multiple spaces before operator
+sync_engine.py:153:44: E272 multiple spaces before keyword
+sync_engine.py:153:57: E221 multiple spaces before operator
+sync_engine.py:174:5: F401 'mapping.parse_int' imported but unused
+sync_engine.py:174:5: F401 'mapping.parse_float' imported but unused
+sync_engine.py:174:5: F401 'mapping.parse_bool' imported but unused
+sync_engine.py:174:5: F401 'mapping.parse_time_str' imported but unused
+sync_engine.py:174:5: F401 'mapping.excel_serial_to_datetime' imported but unused
+sync_engine.py:195:5: F401 'mapping.parse_int' imported but unused
+sync_engine.py:195:5: F401 'mapping.parse_bool' imported but unused
+sync_engine.py:195:5: F401 'mapping.parse_float' imported but unused
+sync_engine.py:195:5: F401 'mapping.parse_time_str' imported but unused
+sync_engine.py:195:5: F401 'mapping.excel_serial_to_datetime' imported but unused
+sync_engine.py:210:5: F401 'datetime.date' imported but unused
+sync_engine.py:237:11: E221 multiple spaces before operator
+sync_engine.py:239:11: E221 multiple spaces before operator
+sync_engine.py:303:15: E221 multiple spaces before operator
+sync_engine.py:313:1: E303 too many blank lines (3)
+sync_engine.py:315:1: E302 expected 2 blank lines, found 3
+sync_engine.py:334:27: E231 missing whitespace after ','
+sync_engine.py:334:37: E231 missing whitespace after ','
+sync_engine.py:334:46: E231 missing whitespace after ','
+sync_engine.py:334:57: E231 missing whitespace after ','
+sync_engine.py:334:75: E231 missing whitespace after ','
+sync_engine.py:352:28: E221 multiple spaces before operator
+sync_engine.py:379:9: F401 'datetime.date' imported but unused
+sync_engine.py:453:1: E303 too many blank lines (3)
+sync_engine.py:457:9: F401 'datetime.date' imported but unused
+2     E128 continuation line under-indented for visual indent
+34    E221 multiple spaces before operator
+5     E231 missing whitespace after ','
+4     E272 multiple spaces before keyword
+73    E302 expected 2 blank lines, found 1
+2     E303 too many blank lines (3)
+6     E305 expected 2 blank lines after class or function definition, found 1
+1     E402 module level import not at top of file
+1     E501 line too long (121 > 120 characters)
+4     E702 multiple statements on one line (semicolon)
+28    F401 'datetime.date' imported but unused
+4     W291 trailing whitespace
+164

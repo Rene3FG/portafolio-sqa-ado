@@ -1,0 +1,44 @@
+## CBO por módulo
+
+| Módulo | Fan-in | Fan-out | Llamadas a módulos internos | Paquetes externos | CBO | Lo importan | Importa |
+|---|---:|---:|---:|---:|---:|---|---|
+| `api.py` | 0 | 8 | 43 | 15 | 8 | — | analiticas, chat, checkin, config, db_client, routing, sync_engine, tiempo |
+| `sync_engine.py` | 3 | 5 | 18 | 4 | 8 | api, main, sync_once | config, db_client, mapping, sheets_client, tiempo |
+| `config.py` | 6 | 0 | 0 | 2 | 6 | api, db_client, main, mapping, sheets_client, sync_engine | — |
+| `tiempo.py` | 5 | 0 | 0 | 2 | 5 | api, chat_tools, checkin, db_client, sync_engine | — |
+| `db_client.py` | 2 | 2 | 11 | 4 | 4 | api, sync_engine | config, tiempo |
+| `checkin.py` | 1 | 2 | 7 | 10 | 3 | api | routing, tiempo |
+| `chat.py` | 1 | 1 | 2 | 11 | 2 | api | chat_tools |
+| `chat_tools.py` | 1 | 1 | 1 | 3 | 2 | chat | tiempo |
+| `main.py` | 0 | 2 | 1 | 3 | 2 | — | config, sync_engine |
+| `mapping.py` | 1 | 1 | 0 | 2 | 2 | sync_engine | config |
+| `routing.py` | 2 | 0 | 0 | 0 | 2 | api, checkin | — |
+| `sheets_client.py` | 1 | 1 | 0 | 3 | 2 | sync_engine | config |
+| `analiticas.py` | 1 | 0 | 0 | 4 | 1 | api | — |
+| `sync_once.py` | 0 | 1 | 1 | 0 | 1 | — | sync_engine |
+
+## CBO y LCOM por clase
+
+| Módulo | Clase | Tipo | CBO | Métodos | Atributos self | LCOM4 | LCOM-HS | Acoplada con |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| `api` | `CorrridaUpdate` | Pydantic | 1 | 0 | 0 | n/a | n/a | BaseModel |
+| `api` | `CorridaCreate` | Pydantic | 1 | 0 | 0 | n/a | n/a | BaseModel |
+| `api` | `RegistroUpdate` | Pydantic | 1 | 0 | 0 | n/a | n/a | BaseModel |
+| `api` | `MovimientoCreate` | Pydantic | 1 | 0 | 0 | n/a | n/a | BaseModel |
+| `api` | `MovimientoUpdate` | Pydantic | 1 | 0 | 0 | n/a | n/a | BaseModel |
+| `api` | `ArchivarTurnoRequest` | Pydantic | 1 | 0 | 0 | n/a | n/a | BaseModel |
+| `api` | `LoginRequest` | Pydantic | 1 | 0 | 0 | n/a | n/a | BaseModel |
+| `api` | `UsuarioCreate` | Pydantic | 1 | 0 | 0 | n/a | n/a | BaseModel |
+| `api` | `UsuarioUpdate` | Pydantic | 1 | 0 | 0 | n/a | n/a | BaseModel |
+| `api` | `AreaCreate` | Pydantic | 1 | 0 | 0 | n/a | n/a | BaseModel |
+| `api` | `AreaUpdate` | Pydantic | 1 | 0 | 0 | n/a | n/a | BaseModel |
+| `api` | `TiemposUpdate` | Pydantic | 1 | 0 | 0 | n/a | n/a | BaseModel |
+| `api` | `CamionUpdate` | Pydantic | 1 | 0 | 0 | n/a | n/a | BaseModel |
+| `api` | `HistorialCreate` | Pydantic | 1 | 0 | 0 | n/a | n/a | BaseModel |
+| `api` | `NfcTagCreate` | Pydantic | 1 | 0 | 0 | n/a | n/a | BaseModel |
+| `api` | `NfcScan` | Pydantic | 1 | 0 | 0 | n/a | n/a | BaseModel |
+| `chat` | `ProveedorError` | clase | 0 | 1 | 2 | 1 | indef. | — |
+| `chat` | `Mensaje` | Pydantic | 2 | 0 | 0 | n/a | n/a | BaseModel, Field |
+| `chat` | `ChatRequest` | Pydantic | 3 | 0 | 0 | n/a | n/a | BaseModel, Field, Mensaje |
+| `chat_tools` | `Contexto` | clase | 0 | 3 | 4 | 1 | 0.62 | — |
+| `sheets_client` | `SheetsClient` | clase | 5 | 9 | 2 | 1 | 0.94 | Credentials, GOOGLE_CREDS_FILE, SPREADSHEET_ID, gspread, logger |
